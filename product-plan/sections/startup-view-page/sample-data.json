@@ -1,0 +1,271 @@
+{
+  "_meta": {
+    "models": {
+      "StartupDetail": "The full startup record as displayed on the Startup View Page, including all nested information across tabs.",
+      "AIThesis": "The auto-generated investment thesis produced by the AI Thesis Engine on intake.",
+      "Founder": "The founder's profile and background information.",
+      "CallNote": "A timestamped record of a call between an EIR and the startup's founder.",
+      "EvaluationMemo": "A structured evaluation written by an EIR summarizing their assessment.",
+      "ResearchFinding": "An analyst's uploaded research — background check, competitor map, or market sizing.",
+      "Document": "A file attached to the startup record.",
+      "StageTransition": "An immutable record of a stage change with who, when, and why.",
+      "MentorAlignment": "Mentor matching and meeting records for the startup.",
+      "InvestorUpdate": "Investor discussion and term sheet tracking.",
+      "ScoutAttribution": "Scout submission details and reward status if the startup was scout-sourced.",
+      "ScheduledCall": "A call scheduled with the startup, tracked with date, time, participants, and agenda.",
+      "StructuredNote": "A typed note with category (call-note, evaluation-note, analyst-research, internal-comment), author, and timestamp.",
+      "InvestmentFunding": "Investment details, follow-on funding, revenue streams, and exit tracking for the startup."
+    },
+    "relationships": [
+      "StartupDetail has one AIThesis",
+      "StartupDetail has one Founder",
+      "StartupDetail has many CallNotes",
+      "StartupDetail has many EvaluationMemos",
+      "StartupDetail has many ResearchFindings",
+      "StartupDetail has many Documents",
+      "StartupDetail has many StageTransitions",
+      "StartupDetail has one MentorAlignment (optional)",
+      "StartupDetail has many InvestorUpdates",
+      "StartupDetail has one ScoutAttribution (optional)",
+      "StartupDetail has many ScheduledCalls",
+      "StartupDetail has many StructuredNotes",
+      "StartupDetail has one InvestmentFunding"
+    ]
+  },
+  "startup": {
+    "id": "startup-002",
+    "name": "PayBridge",
+    "sector": "FinTech & Payments",
+    "description": "Cross-border B2B payment rails for SMEs trading with Southeast Asia. PayBridge simplifies multi-currency settlement, compliance documentation, and real-time tracking for small and mid-size exporters who currently rely on legacy banking infrastructure with 3-5 day settlement times.",
+    "website": "https://paybridge.in",
+    "founded": "2024-06",
+    "stage": "Pre-Series A",
+    "currentPipelineStage": "to-review",
+    "status": "Active",
+    "source": "scout",
+    "thesisId": "thesis-01",
+    "thesisName": "FinTech & Payments",
+    "assignedEirId": "user-02",
+    "assignedEirName": "Sneha Iyer",
+    "enteredAt": "2026-01-15T11:00:00Z"
+  },
+  "founder": {
+    "name": "Kavitha Sundaram",
+    "title": "Co-Founder & CEO",
+    "email": "kavitha@paybridge.in",
+    "phone": "+91 98765 43210",
+    "linkedin": "https://linkedin.com/in/kavitha-sundaram",
+    "background": "Ex-Razorpay (Head of International Payments, 4 years). Previously at JPMorgan Chase Singapore in their cross-border settlements team. IIT Madras B.Tech, ISB Hyderabad MBA.",
+    "previousExits": "None (first-time founder)",
+    "coFounder": {
+      "name": "Vikram Rao",
+      "title": "Co-Founder & CTO",
+      "background": "Ex-Stripe (Staff Engineer, Payments Infrastructure). 8 years in payments engineering. Built the multi-currency ledger system at Stripe that handles $2B+ daily."
+    }
+  },
+  "aiThesis": {
+    "id": "ai-thesis-002",
+    "generatedAt": "2026-01-15T11:02:30Z",
+    "opportunityNarrative": "India's SME export market is valued at $150B annually, with 63% of transactions still processed through traditional banking channels with settlement times of 3-5 business days. PayBridge targets the underserved segment of 2.5M SMEs trading with ASEAN nations, where payment friction is a primary growth bottleneck. The founding team combines deep payments infrastructure experience (Razorpay, Stripe) with institutional finance knowledge (JPMorgan). The timing aligns with RBI's push for real-time cross-border settlement frameworks and ASEAN financial integration initiatives.",
+    "competitors": [
+      { "name": "Payoneer", "positioning": "Global, enterprise-focused. Weak in India SME segment.", "threat": "Medium" },
+      { "name": "Veem", "positioning": "US-centric B2B payments. Limited ASEAN coverage.", "threat": "Low" },
+      { "name": "Wallex", "positioning": "Singapore-based. Strong in SEA but no India presence.", "threat": "Medium" },
+      { "name": "InstaPay (banks)", "positioning": "Legacy rails. Slow, expensive, poor UX.", "threat": "Low" }
+    ],
+    "marketSizing": {
+      "tam": "$4.2B (India-ASEAN SME cross-border payment fees)",
+      "sam": "$890M (digital-first SMEs with >$100K annual trade volume)",
+      "som": "$45M (achievable in 3 years with current go-to-market)"
+    },
+    "founderSignalScore": 91,
+    "founderSignalBreakdown": {
+      "domainExpertise": 95,
+      "executionTrackRecord": 88,
+      "teamCompleteness": 90,
+      "networkStrength": 85
+    },
+    "redFlags": [
+      "No previous founder exits — first-time founders",
+      "Regulatory dependency on RBI cross-border sandbox timeline"
+    ],
+    "suggestedThesis": "FinTech & Payments",
+    "eirAnnotations": [
+      {
+        "id": "annot-01",
+        "author": "Sneha Iyer",
+        "authorRole": "EIR",
+        "text": "Spoke with ex-Razorpay colleagues — Kavitha is highly regarded. The Stripe CTO co-founder is a significant asset. Regulatory risk is real but manageable given RBI's current stance.",
+        "createdAt": "2026-01-20T14:00:00Z"
+      }
+    ]
+  },
+  "callNotes": [
+    {
+      "id": "note-001",
+      "type": "call",
+      "authorId": "user-02",
+      "authorName": "Sneha Iyer",
+      "authorRole": "EIR",
+      "date": "2026-01-20T10:30:00Z",
+      "summary": "45-minute introductory call with Kavitha. Strong articulation of the problem — showed live demos of current banking UX for cross-border payments. Claims 12 pilot customers already onboarded with $2.3M monthly volume. Plans to apply for RBI's cross-border payments sandbox in Q2 2026. Asked about unit economics — currently subsidizing FX spread to acquire customers, path to profitability through volume-based pricing at scale.",
+      "followUpActions": ["Request pilot customer references", "Verify RBI sandbox application timeline", "Schedule technical deep-dive with CTO"]
+    },
+    {
+      "id": "note-002",
+      "type": "call",
+      "authorId": "user-02",
+      "authorName": "Sneha Iyer",
+      "authorRole": "EIR",
+      "date": "2026-02-03T15:00:00Z",
+      "summary": "Technical deep-dive with Vikram (CTO). Reviewed system architecture — multi-currency ledger, compliance engine, and real-time settlement layer. Architecture is solid and scalable. Currently handling 200 TPS, designed for 10,000 TPS. Uses a combination of SWIFT gpi and local payment rails in each ASEAN market. Compliance is automated for 4 out of 6 target markets.",
+      "followUpActions": ["Assign analyst for competitor deep-dive", "Request financial projections for next 18 months"]
+    }
+  ],
+  "evaluationMemos": [
+    {
+      "id": "memo-001",
+      "authorId": "user-02",
+      "authorName": "Sneha Iyer",
+      "authorRole": "EIR",
+      "createdAt": "2026-02-10T16:00:00Z",
+      "title": "PayBridge — Evaluation Memo for TO Review",
+      "content": "PayBridge addresses a clear and large pain point in India-ASEAN SME trade payments. The founding team is exceptionally strong — Kavitha's Razorpay background gives her distribution intuition, and Vikram's Stripe infrastructure experience provides technical credibility.\n\nThe 12 pilot customers with $2.3M monthly volume demonstrate early traction. The technology is production-ready and architecturally sound.\n\nKey risks are regulatory dependency (RBI sandbox) and first-time founder status. However, the regulatory risk is mitigated by the broader RBI push toward cross-border payment modernization.\n\nRecommendation: Approve for mentor alignment. Suggest pairing with a mentor who has regulatory navigation experience in Indian fintech."
+    }
+  ],
+  "researchFindings": [
+    {
+      "id": "research-001",
+      "type": "competitor-mapping",
+      "authorId": "user-05",
+      "authorName": "Deepak Gupta",
+      "authorRole": "Investment Analyst",
+      "createdAt": "2026-02-06T11:00:00Z",
+      "title": "Competitor Landscape — India-ASEAN B2B Payments",
+      "summary": "Analyzed 8 competitors across India, Singapore, and global markets. PayBridge's closest threat is Wallex (Singapore), which recently raised $10M Series A. However, Wallex has no India operations and limited SME focus. Payoneer's India presence is enterprise-only. No direct competitor offers the full India-to-ASEAN SME stack that PayBridge is building.",
+      "documentId": "doc-003"
+    },
+    {
+      "id": "research-002",
+      "type": "background-check",
+      "authorId": "user-05",
+      "authorName": "Deepak Gupta",
+      "authorRole": "Investment Analyst",
+      "createdAt": "2026-02-07T14:30:00Z",
+      "title": "Founder Background Verification",
+      "summary": "Verified LinkedIn profiles and employment history for both founders. Kavitha's Razorpay tenure confirmed (2020-2024, Head of International Payments). Vikram's Stripe employment confirmed via mutual connections (2018-2024, Staff Engineer). No legal issues, no adverse media. MCA records for PayBridge Technologies Pvt Ltd are clean — incorporated June 2024, both founders as directors.",
+      "documentId": "doc-004"
+    }
+  ],
+  "documents": [
+    { "id": "doc-001", "name": "PayBridge Pitch Deck v3.pdf", "type": "pitch-deck", "uploadedBy": "Sneha Iyer", "uploadedAt": "2026-01-20T11:00:00Z", "sizeKb": 4200 },
+    { "id": "doc-002", "name": "PayBridge Financial Model FY26-FY28.xlsx", "type": "financial-model", "uploadedBy": "Sneha Iyer", "uploadedAt": "2026-02-03T16:00:00Z", "sizeKb": 1800 },
+    { "id": "doc-003", "name": "Competitor Landscape Analysis.pdf", "type": "research-report", "uploadedBy": "Deepak Gupta", "uploadedAt": "2026-02-06T11:30:00Z", "sizeKb": 2100 },
+    { "id": "doc-004", "name": "Founder Background Check Report.pdf", "type": "research-report", "uploadedBy": "Deepak Gupta", "uploadedAt": "2026-02-07T15:00:00Z", "sizeKb": 950 },
+    { "id": "doc-005", "name": "RBI Sandbox Application Draft.pdf", "type": "legal", "uploadedBy": "Kavitha Sundaram", "uploadedAt": "2026-02-09T10:00:00Z", "sizeKb": 3400 }
+  ],
+  "stageHistory": [
+    { "id": "st-001", "fromStage": null, "toStage": "sourced", "triggeredBy": "System", "triggeredByRole": "System", "reason": "Application received via scout submission (Ananya Iyer)", "timestamp": "2026-01-15T11:00:00Z" },
+    { "id": "st-002", "fromStage": "sourced", "toStage": "under-review", "triggeredBy": "Sneha Iyer", "triggeredByRole": "EIR", "reason": "AI thesis reviewed. Strong founder signal (91). First call scheduled.", "timestamp": "2026-01-18T09:30:00Z" },
+    { "id": "st-003", "fromStage": "under-review", "toStage": "due-diligence", "triggeredBy": "Sneha Iyer", "triggeredByRole": "EIR", "reason": "Two founder calls completed. Assigned analyst for competitor mapping and background check.", "timestamp": "2026-02-04T10:00:00Z" },
+    { "id": "st-004", "fromStage": "due-diligence", "toStage": "to-review", "triggeredBy": "Sneha Iyer", "triggeredByRole": "EIR", "reason": "Evaluation memo complete. Analyst research uploaded. Flagging for TO review — recommending mentor alignment.", "timestamp": "2026-02-10T16:30:00Z" }
+  ],
+  "scheduledCalls": [
+    {
+      "id": "call-001",
+      "date": "2026-02-20",
+      "time": "11:00",
+      "participants": "Sneha Iyer, Kavitha Sundaram, Vikram Rao",
+      "agenda": "Discuss regulatory roadmap and RBI sandbox application timeline. Review updated financial projections.",
+      "status": "Scheduled",
+      "createdBy": "Sneha Iyer",
+      "createdAt": "2026-02-15T10:00:00Z"
+    },
+    {
+      "id": "call-002",
+      "date": "2026-02-25",
+      "time": "15:00",
+      "participants": "Sneha Iyer, Raj Mehta (TO), Kavitha Sundaram",
+      "agenda": "TO introduction call. Review evaluation memo findings and discuss mentor alignment strategy.",
+      "status": "Scheduled",
+      "createdBy": "Sneha Iyer",
+      "createdAt": "2026-02-16T14:00:00Z"
+    }
+  ],
+  "structuredNotes": [
+    {
+      "id": "snote-001",
+      "type": "call-note",
+      "author": "Sneha Iyer",
+      "authorRole": "EIR",
+      "timestamp": "2026-02-12T11:30:00Z",
+      "content": "Quick follow-up call with Kavitha regarding pilot customer references. She provided 3 references — all confirmed strong product-market fit. One customer (TradeMaster Exports) reported 60% reduction in settlement time."
+    },
+    {
+      "id": "snote-002",
+      "type": "evaluation-note",
+      "author": "Raj Mehta",
+      "authorRole": "Thesis Owner",
+      "timestamp": "2026-02-13T09:00:00Z",
+      "content": "Reviewed the evaluation memo. Strong case for mentor alignment. The regulatory risk is the key concern — need to verify the RBI sandbox timeline independently before proceeding."
+    },
+    {
+      "id": "snote-003",
+      "type": "analyst-research",
+      "author": "Deepak Gupta",
+      "authorRole": "Investment Analyst",
+      "timestamp": "2026-02-14T16:00:00Z",
+      "content": "Completed market sizing validation. TAM estimate of $4.2B aligns with RBI cross-border payments data. SAM narrowing to digital-first SMEs is reasonable. SOM of $45M in 3 years is aggressive but achievable given current growth trajectory."
+    },
+    {
+      "id": "snote-004",
+      "type": "internal-comment",
+      "author": "Sneha Iyer",
+      "authorRole": "EIR",
+      "timestamp": "2026-02-15T08:30:00Z",
+      "content": "Scheduling TO introduction call for next week. Also setting up a regulatory deep-dive call with the founders to discuss RBI sandbox specifics before the TO meeting."
+    }
+  ],
+  "investmentFunding": {
+    "investmentStage": "seed",
+    "investmentAmount": 5000000,
+    "investmentDate": "2024-08-15",
+    "hasFollowOn": true,
+    "followOnAmount": 10000000,
+    "followOnDate": "2025-01-20",
+    "followOnRound": "series-a",
+    "leadInvestor": "Sequoia Capital India",
+    "annualRevenue": 25000000,
+    "revenueStreams": [
+      {
+        "id": "rs-001",
+        "type": "operator-vc-revenue",
+        "amount": 1500000,
+        "dateRecorded": "2025-01-12",
+        "notes": "Q4 2024 operator revenue share"
+      },
+      {
+        "id": "rs-002",
+        "type": "value-add-services",
+        "amount": 800000,
+        "dateRecorded": "2025-01-20",
+        "notes": "Consulting and integration services"
+      }
+    ],
+    "exitStatus": "active",
+    "exitDate": null,
+    "exitAmount": null,
+    "exitType": null
+  },
+  "mentorAlignment": null,
+  "investorCoordination": [],
+  "scoutAttribution": {
+    "scoutId": "scout-003",
+    "scoutName": "Ananya Iyer",
+    "submittedAt": "2026-01-15T10:45:00Z",
+    "creditsAllocated": 1500000,
+    "rewardStatus": "pending",
+    "upfrontReward": null,
+    "profitShareActive": false
+  }
+}

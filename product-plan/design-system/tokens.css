@@ -1,0 +1,13 @@
+/* Design Tokens for CORE */
+
+:root {
+  /* Colors — Tailwind Palette Names */
+  --color-primary: zinc;
+  --color-secondary: amber;
+  --color-neutral: stone;
+
+  /* Typography — Google Fonts */
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}

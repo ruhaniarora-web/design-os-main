@@ -1,0 +1,192 @@
+{
+  "_meta": {
+    "models": {
+      "ScoutProfile": "The logged-in scout's profile with wallet balance and summary stats.",
+      "ScoutSubmission": "A startup submitted by the scout with credit allocation and live pipeline status.",
+      "Reward": "A reward event triggered when a scout-submitted startup is funded.",
+      "WalletTransaction": "A credit allocation or adjustment event in the scout's wallet history.",
+      "LeaderboardEntry": "A scout's position on the internal leaderboard."
+    },
+    "relationships": [
+      "ScoutProfile has many ScoutSubmissions",
+      "ScoutProfile has many Rewards",
+      "ScoutProfile has many WalletTransactions",
+      "ScoutSubmission may trigger one or more Rewards",
+      "Reward belongs to ScoutSubmission"
+    ]
+  },
+  "scoutProfile": {
+    "id": "scout-003",
+    "name": "Ananya Iyer",
+    "role": "Scout",
+    "walletTotal": 10000000,
+    "walletAllocated": 5850000,
+    "walletRemaining": 4150000,
+    "totalSubmissions": 9,
+    "fundedCount": 2,
+    "totalRewardsEarned": 100000,
+    "leaderboardRank": 2,
+    "projectedProfitShare": 340000
+  },
+  "submissions": [
+    {
+      "id": "sub-001",
+      "startupId": "startup-002",
+      "startupName": "PayBridge",
+      "sector": "FinTech & Payments",
+      "founderName": "Kavitha Sundaram",
+      "creditsAllocated": 1500000,
+      "pipelineStage": "TO Review",
+      "status": "Active",
+      "submittedAt": "2026-01-15T10:45:00Z"
+    },
+    {
+      "id": "sub-002",
+      "startupId": "startup-006",
+      "startupName": "AgroSense",
+      "sector": "Climate & Sustainability",
+      "founderName": "Lakshmi Venkatesh",
+      "creditsAllocated": 1000000,
+      "pipelineStage": "Investor Coordination",
+      "status": "Active",
+      "submittedAt": "2025-11-10T09:00:00Z"
+    },
+    {
+      "id": "sub-003",
+      "startupId": "startup-020",
+      "startupName": "NutriBox",
+      "sector": "Consumer & D2C",
+      "founderName": "Rhea Kapoor",
+      "creditsAllocated": 500000,
+      "pipelineStage": "Onboarded",
+      "status": "Funded",
+      "submittedAt": "2025-08-22T14:30:00Z"
+    },
+    {
+      "id": "sub-004",
+      "startupId": "startup-021",
+      "startupName": "FleetPulse",
+      "sector": "SaaS & Enterprise",
+      "founderName": "Manish Tiwari",
+      "creditsAllocated": 800000,
+      "pipelineStage": "Onboarded",
+      "status": "Funded",
+      "submittedAt": "2025-07-10T11:00:00Z"
+    },
+    {
+      "id": "sub-005",
+      "startupId": "startup-022",
+      "startupName": "VoiceAI Labs",
+      "sector": "SaaS & Enterprise",
+      "founderName": "Amit Saxena",
+      "creditsAllocated": 400000,
+      "pipelineStage": "Under Review",
+      "status": "Rejected",
+      "submittedAt": "2025-10-05T16:00:00Z"
+    },
+    {
+      "id": "sub-006",
+      "startupId": "startup-023",
+      "startupName": "GreenMile Logistics",
+      "sector": "Climate & Sustainability",
+      "founderName": "Prerna Agarwal",
+      "creditsAllocated": 300000,
+      "pipelineStage": "Due Diligence",
+      "status": "Active",
+      "submittedAt": "2026-02-01T08:30:00Z"
+    },
+    {
+      "id": "sub-007",
+      "startupId": "startup-024",
+      "startupName": "MedLens AI",
+      "sector": "HealthTech",
+      "founderName": "Dr. Sneha Rao",
+      "creditsAllocated": 600000,
+      "pipelineStage": "Under Review",
+      "status": "Active",
+      "submittedAt": "2026-02-10T11:15:00Z"
+    },
+    {
+      "id": "sub-008",
+      "startupId": "startup-025",
+      "startupName": "StackEdge",
+      "sector": "SaaS & Enterprise",
+      "founderName": "Nikhil Joshi",
+      "creditsAllocated": 450000,
+      "pipelineStage": "Mentor Alignment",
+      "status": "Active",
+      "submittedAt": "2026-01-28T09:30:00Z"
+    },
+    {
+      "id": "sub-009",
+      "startupId": "startup-026",
+      "startupName": "KisanDirect",
+      "sector": "AgriTech",
+      "founderName": "Ravi Patel",
+      "creditsAllocated": 300000,
+      "pipelineStage": "Sourced",
+      "status": "Active",
+      "submittedAt": "2026-02-18T14:00:00Z"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward-001",
+      "submissionId": "sub-003",
+      "startupName": "NutriBox",
+      "type": "upfront",
+      "amount": 50000,
+      "triggeredAt": "2025-11-01T10:00:00Z",
+      "payoutStatus": "paid"
+    },
+    {
+      "id": "reward-002",
+      "submissionId": "sub-004",
+      "startupName": "FleetPulse",
+      "type": "upfront",
+      "amount": 50000,
+      "triggeredAt": "2025-10-15T12:00:00Z",
+      "payoutStatus": "paid"
+    },
+    {
+      "id": "reward-003",
+      "submissionId": "sub-003",
+      "startupName": "NutriBox",
+      "type": "profit-share",
+      "amount": 180000,
+      "triggeredAt": null,
+      "payoutStatus": "projected"
+    },
+    {
+      "id": "reward-004",
+      "submissionId": "sub-004",
+      "startupName": "FleetPulse",
+      "type": "profit-share",
+      "amount": 160000,
+      "triggeredAt": null,
+      "payoutStatus": "projected"
+    }
+  ],
+  "walletHistory": [
+    { "id": "tx-001", "type": "initial-allocation", "amount": 10000000, "description": "Initial credit pool allocated", "date": "2025-06-15T00:00:00Z", "balanceAfter": 10000000 },
+    { "id": "tx-002", "type": "submission", "amount": -800000, "description": "Allocated to FleetPulse", "date": "2025-07-10T11:00:00Z", "balanceAfter": 9200000 },
+    { "id": "tx-003", "type": "submission", "amount": -500000, "description": "Allocated to NutriBox", "date": "2025-08-22T14:30:00Z", "balanceAfter": 8700000 },
+    { "id": "tx-004", "type": "submission", "amount": -400000, "description": "Allocated to VoiceAI Labs", "date": "2025-10-05T16:00:00Z", "balanceAfter": 8300000 },
+    { "id": "tx-005", "type": "refund", "amount": 400000, "description": "Refunded — VoiceAI Labs rejected", "date": "2025-12-01T09:00:00Z", "balanceAfter": 8700000 },
+    { "id": "tx-006", "type": "submission", "amount": -1000000, "description": "Allocated to AgroSense", "date": "2025-11-10T09:00:00Z", "balanceAfter": 7700000 },
+    { "id": "tx-007", "type": "submission", "amount": -1500000, "description": "Allocated to PayBridge", "date": "2026-01-15T10:45:00Z", "balanceAfter": 6200000 },
+    { "id": "tx-008", "type": "submission", "amount": -300000, "description": "Allocated to GreenMile Logistics", "date": "2026-02-01T08:30:00Z", "balanceAfter": 5900000 },
+    { "id": "tx-009", "type": "top-up", "amount": -400000, "description": "Admin adjustment — pool rebalance", "date": "2026-02-10T00:00:00Z", "balanceAfter": 5500000 },
+    { "id": "tx-010", "type": "submission", "amount": -600000, "description": "Allocated to MedLens AI", "date": "2026-02-10T11:15:00Z", "balanceAfter": 4900000 },
+    { "id": "tx-011", "type": "submission", "amount": -450000, "description": "Allocated to StackEdge", "date": "2026-01-28T09:30:00Z", "balanceAfter": 5750000 },
+    { "id": "tx-012", "type": "submission", "amount": -300000, "description": "Allocated to KisanDirect", "date": "2026-02-18T14:00:00Z", "balanceAfter": 4150000 }
+  ],
+  "leaderboard": [
+    { "rank": 1, "scoutId": "scout-001", "scoutName": "Rohit Bansal", "submissions": 9, "funded": 3, "totalAllocated": 6200000, "totalRewards": 150000, "isCurrentUser": false },
+    { "rank": 2, "scoutId": "scout-003", "scoutName": "Ananya Iyer", "submissions": 6, "funded": 2, "totalAllocated": 4500000, "totalRewards": 100000, "isCurrentUser": true },
+    { "rank": 3, "scoutId": "scout-005", "scoutName": "Karan Malhotra", "submissions": 7, "funded": 2, "totalAllocated": 3800000, "totalRewards": 100000, "isCurrentUser": false },
+    { "rank": 4, "scoutId": "scout-002", "scoutName": "Fatima Sheikh", "submissions": 5, "funded": 1, "totalAllocated": 2900000, "totalRewards": 50000, "isCurrentUser": false },
+    { "rank": 5, "scoutId": "scout-004", "scoutName": "Vikash Choudhary", "submissions": 4, "funded": 1, "totalAllocated": 2100000, "totalRewards": 50000, "isCurrentUser": false },
+    { "rank": 6, "scoutId": "scout-006", "scoutName": "Priya Nambiar", "submissions": 3, "funded": 0, "totalAllocated": 1500000, "totalRewards": 0, "isCurrentUser": false }
+  ]
+}

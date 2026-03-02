@@ -1,0 +1,131 @@
+{
+  "_meta": {
+    "models": {
+      "Program": "A structured cohort run by IA with defined intake windows, target size, and application tracking.",
+      "ProgramMetrics": "Aggregated metrics for a program including source breakdown and stage distribution.",
+      "ProgramApplication": "A startup application linked to a specific program, shown in the program's application list."
+    },
+    "relationships": [
+      "Program has many ProgramApplications",
+      "Program has one ProgramMetrics",
+      "ProgramApplication belongs to a Startup and a Program"
+    ]
+  },
+  "programs": [
+    {
+      "id": "prog-001",
+      "name": "IA Spring Cohort 2026",
+      "sector": "Cross-sector",
+      "status": "open",
+      "intakeOpen": "2026-01-01",
+      "intakeClose": "2026-03-31",
+      "targetCohortSize": 25,
+      "applicationCount": 18,
+      "managerId": "user-16",
+      "managerName": "Shruti Desai",
+      "createdAt": "2025-12-15T00:00:00Z",
+      "metrics": {
+        "sourceBreakdown": [
+          { "source": "Direct Application", "count": 7 },
+          { "source": "Scout Submission", "count": 4 },
+          { "source": "IB Referral", "count": 3 },
+          { "source": "Program Application", "count": 3 },
+          { "source": "Manual Entry", "count": 1 }
+        ],
+        "stageDistribution": [
+          { "stage": "Application Received", "count": 4 },
+          { "stage": "Initial Screening", "count": 6 },
+          { "stage": "Mentor Call", "count": 3 },
+          { "stage": "Due Diligence", "count": 4 },
+          { "stage": "Fund Deployment", "count": 1 },
+          { "stage": "Rejected", "count": 0 },
+          { "stage": "On Hold", "count": 0 }
+        ],
+        "bottleneckStages": ["Initial Screening"]
+      },
+      "applications": [
+        { "id": "app-001", "startupName": "PayBridge", "thesis": "FinTech & Payments", "stage": "Mentor Call", "source": "Scout Submission", "eirName": "Sneha Iyer", "daysInStage": 3, "founderName": "Vikram Patel", "website": "https://paybridge.in", "startupStage": "Pre-seed" },
+        { "id": "app-002", "startupName": "GreenStack AI", "thesis": "Climate & Sustainability", "stage": "Due Diligence", "source": "Direct Application", "eirName": "Rahul Mehta", "daysInStage": 6, "founderName": "Ananya Sharma", "website": "https://greenstack.ai", "startupStage": "Seed" },
+        { "id": "app-003", "startupName": "MediTrack Health", "thesis": "HealthTech & Biotech", "stage": "Initial Screening", "source": "IB Referral", "eirName": "Arjun Kapoor", "daysInStage": 18, "founderName": "Rajesh Gupta", "website": "https://meditrack.health", "startupStage": "Pre-seed" },
+        { "id": "app-004", "startupName": "CloudKitchen Pro", "thesis": "SaaS & Enterprise", "stage": "Application Received", "source": "Program Application", "eirName": "Meera Joshi", "daysInStage": 2, "founderName": "Priya Nair", "website": "https://cloudkitchenpro.com", "startupStage": "Idea" },
+        { "id": "app-005", "startupName": "FinLedger", "thesis": "FinTech & Payments", "stage": "Mentor Call", "source": "Direct Application", "eirName": "Sneha Iyer", "daysInStage": 5, "founderName": "Deepak Jain", "website": "https://finledger.io", "startupStage": "Pre-seed" },
+        { "id": "app-006", "startupName": "AgroSense", "thesis": "Climate & Sustainability", "stage": "Fund Deployment", "source": "Scout Submission", "eirName": "Rahul Mehta", "daysInStage": 10, "founderName": "Kavitha Reddy", "website": "https://agrosense.in", "startupStage": "Seed" },
+        { "id": "app-007", "startupName": "StyleBox", "thesis": "Consumer & D2C", "stage": "Initial Screening", "source": "Manual Entry", "eirName": "Meera Joshi", "daysInStage": 22, "founderName": "Neha Agrawal", "website": null, "startupStage": "Idea" },
+        { "id": "app-008", "startupName": "GreenMile Logistics", "thesis": "Climate & Sustainability", "stage": "Due Diligence", "source": "Scout Submission", "eirName": "Divya Krishnan", "daysInStage": 8, "founderName": "Siddharth Rao", "website": "https://greenmile.co.in", "startupStage": "Pre-seed" }
+      ]
+    },
+    {
+      "id": "prog-002",
+      "name": "IA FinTech Accelerator 2025",
+      "sector": "FinTech & Payments",
+      "status": "closed",
+      "intakeOpen": "2025-06-01",
+      "intakeClose": "2025-09-30",
+      "targetCohortSize": 15,
+      "applicationCount": 15,
+      "managerId": "user-16",
+      "managerName": "Shruti Desai",
+      "createdAt": "2025-05-01T00:00:00Z",
+      "metrics": {
+        "sourceBreakdown": [
+          { "source": "Direct Application", "count": 5 },
+          { "source": "Scout Submission", "count": 3 },
+          { "source": "IB Referral", "count": 4 },
+          { "source": "Program Application", "count": 2 },
+          { "source": "Manual Entry", "count": 1 }
+        ],
+        "stageDistribution": [
+          { "stage": "Application Received", "count": 0 },
+          { "stage": "Initial Screening", "count": 0 },
+          { "stage": "Mentor Call", "count": 1 },
+          { "stage": "Due Diligence", "count": 1 },
+          { "stage": "Fund Deployment", "count": 6 },
+          { "stage": "Rejected", "count": 4 },
+          { "stage": "On Hold", "count": 3 }
+        ],
+        "bottleneckStages": []
+      },
+      "applications": [
+        { "id": "app-020", "startupName": "EduNxt", "thesis": "SaaS & Enterprise", "stage": "Fund Deployment", "source": "IB Referral", "eirName": "Arjun Kapoor", "daysInStage": 0, "founderName": "Arun Krishnamurthy", "website": "https://edunxt.com", "startupStage": "Seed" },
+        { "id": "app-021", "startupName": "NutriBox", "thesis": "Consumer & D2C", "stage": "Fund Deployment", "source": "Scout Submission", "eirName": "Meera Joshi", "daysInStage": 0, "founderName": "Meghna Shah", "website": "https://nutribox.in", "startupStage": "Pre-seed" },
+        { "id": "app-022", "startupName": "FleetPulse", "thesis": "SaaS & Enterprise", "stage": "Fund Deployment", "source": "Scout Submission", "eirName": "Sanjay Reddy", "daysInStage": 0, "founderName": "Tarun Bhatt", "website": "https://fleetpulse.io", "startupStage": "Seed" }
+      ]
+    },
+    {
+      "id": "prog-003",
+      "name": "IA HealthTech Track 2026",
+      "sector": "HealthTech & Biotech",
+      "status": "open",
+      "intakeOpen": "2026-02-01",
+      "intakeClose": "2026-05-31",
+      "targetCohortSize": 10,
+      "applicationCount": 3,
+      "managerId": "user-17",
+      "managerName": "Aarav Mehta",
+      "createdAt": "2026-01-20T00:00:00Z",
+      "metrics": {
+        "sourceBreakdown": [
+          { "source": "Direct Application", "count": 1 },
+          { "source": "Scout Submission", "count": 0 },
+          { "source": "IB Referral", "count": 1 },
+          { "source": "Program Application", "count": 1 },
+          { "source": "Manual Entry", "count": 0 }
+        ],
+        "stageDistribution": [
+          { "stage": "Application Received", "count": 2 },
+          { "stage": "Initial Screening", "count": 1 },
+          { "stage": "Mentor Call", "count": 0 },
+          { "stage": "Due Diligence", "count": 0 },
+          { "stage": "Fund Deployment", "count": 0 },
+          { "stage": "Rejected", "count": 0 },
+          { "stage": "On Hold", "count": 0 }
+        ],
+        "bottleneckStages": []
+      },
+      "applications": [
+        { "id": "app-030", "startupName": "DiagnosAI", "thesis": "HealthTech & Biotech", "stage": "Application Received", "source": "Direct Application", "eirName": "Nisha Agarwal", "daysInStage": 3, "founderName": "Dr. Ritu Sharma", "website": "https://diagnosai.in", "startupStage": "Pre-seed" },
+        { "id": "app-031", "startupName": "WellNest", "thesis": "HealthTech & Biotech", "stage": "Initial Screening", "source": "Program Application", "eirName": "Arjun Kapoor", "daysInStage": 5, "founderName": "Amit Deshmukh", "website": "https://wellnest.health", "startupStage": "Idea" }
+      ]
+    }
+  ]
+}

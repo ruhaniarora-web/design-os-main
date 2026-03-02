@@ -1,0 +1,1898 @@
+{
+  "_meta": {
+    "models": {
+      "InvestmentThesis": "A configured investment vertical with its own pipeline, Thesis Owner, and EIR roster.",
+      "ThesisMetrics": "Aggregated health and performance metrics for a thesis, including stagnation alert count.",
+      "EirProfile": "An EIR assigned to a thesis with workload summary, stage breakdown, and capacity.",
+      "ThesisStartup": "An enriched startup record with action state, AI summary, TO feedback, and next steps.",
+      "PendingApproval": "A startup flagged by an EIR awaiting Thesis Owner sign-off.",
+      "InvestorReadyStartup": "A startup that has passed Mentor Alignment and is approaching or in Investor Coordination."
+    },
+    "relationships": [
+      "InvestmentThesis has one User as Thesis Owner",
+      "InvestmentThesis has many EirProfiles",
+      "InvestmentThesis has many ThesisStartups",
+      "InvestmentThesis has one ThesisMetrics",
+      "InvestmentThesis has many PendingApprovals",
+      "InvestmentThesis has many InvestorReadyStartups"
+    ]
+  },
+  "currentUser": {
+    "id": "user-02",
+    "name": "Sneha Iyer",
+    "role": "eir"
+  },
+  "theses": [
+    {
+      "id": "thesis-01",
+      "name": "FinTech & Payments",
+      "sectorTags": [
+        "Payments",
+        "Lending",
+        "InsurTech",
+        "WealthTech"
+      ],
+      "ownerId": "user-10",
+      "ownerName": "Priya Sharma",
+      "createdAt": "2025-06-01T00:00:00Z",
+      "metrics": {
+        "totalActive": 14,
+        "conversionRate": 18.5,
+        "avgDaysToFunded": 62,
+        "intakeThisMonth": 4,
+        "stagnationAlerts": 3,
+        "stageDistribution": [
+          {
+            "stage": "Sourced",
+            "count": 3
+          },
+          {
+            "stage": "Under Review",
+            "count": 4
+          },
+          {
+            "stage": "Due Diligence",
+            "count": 3
+          },
+          {
+            "stage": "TO Review",
+            "count": 2
+          },
+          {
+            "stage": "Mentor Alignment",
+            "count": 1
+          },
+          {
+            "stage": "Investor Coordination",
+            "count": 1
+          },
+          {
+            "stage": "Onboarded",
+            "count": 0
+          }
+        ],
+        "monthlyIntake": [
+          {
+            "month": "Sep 2025",
+            "count": 5
+          },
+          {
+            "month": "Oct 2025",
+            "count": 7
+          },
+          {
+            "month": "Nov 2025",
+            "count": 4
+          },
+          {
+            "month": "Dec 2025",
+            "count": 6
+          },
+          {
+            "month": "Jan 2026",
+            "count": 8
+          },
+          {
+            "month": "Feb 2026",
+            "count": 4
+          }
+        ],
+        "monthlyFunded": [
+          {
+            "month": "Sep 2025",
+            "count": 0
+          },
+          {
+            "month": "Oct 2025",
+            "count": 1
+          },
+          {
+            "month": "Nov 2025",
+            "count": 0
+          },
+          {
+            "month": "Dec 2025",
+            "count": 1
+          },
+          {
+            "month": "Jan 2026",
+            "count": 0
+          },
+          {
+            "month": "Feb 2026",
+            "count": 1
+          }
+        ]
+      },
+      "eirs": [
+        {
+          "id": "user-02",
+          "name": "Sneha Iyer",
+          "avatarUrl": null,
+          "activeStartups": 5,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Sourced",
+              "count": 1
+            },
+            {
+              "stage": "Under Review",
+              "count": 1
+            },
+            {
+              "stage": "Due Diligence",
+              "count": 1
+            },
+            {
+              "stage": "TO Review",
+              "count": 1
+            },
+            {
+              "stage": "Mentor Alignment",
+              "count": 1
+            }
+          ],
+          "pendingActions": 3,
+          "avgDaysPerStartup": 5
+        },
+        {
+          "id": "user-06",
+          "name": "Ravi Kumar",
+          "avatarUrl": null,
+          "activeStartups": 4,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Sourced",
+              "count": 1
+            },
+            {
+              "stage": "Under Review",
+              "count": 2
+            },
+            {
+              "stage": "Due Diligence",
+              "count": 1
+            }
+          ],
+          "pendingActions": 1,
+          "avgDaysPerStartup": 8
+        },
+        {
+          "id": "user-07",
+          "name": "Pooja Nambiar",
+          "avatarUrl": null,
+          "activeStartups": 5,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Sourced",
+              "count": 1
+            },
+            {
+              "stage": "Due Diligence",
+              "count": 1
+            },
+            {
+              "stage": "TO Review",
+              "count": 1
+            },
+            {
+              "stage": "Investor Coordination",
+              "count": 1
+            },
+            {
+              "stage": "Onboarded",
+              "count": 1
+            }
+          ],
+          "pendingActions": 2,
+          "avgDaysPerStartup": 6
+        }
+      ],
+      "startups": [
+        {
+          "id": "startup-002",
+          "name": "PayBridge",
+          "stage": "TO Review",
+          "eirId": "user-02",
+          "eirName": "Sneha Iyer",
+          "daysInStage": 3,
+          "founderSignalScore": 91,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-17",
+          "nextStep": "Awaiting TO approval",
+          "aiThesisSummary": "Strong B2B payments infrastructure with 3x YoY growth. Clear PMF in cross-border merchant settlements.",
+          "toFeedback": null,
+          "pendingApproval": true,
+          "actionNeeded": null,
+          "sector": "Payments",
+          "program": "FinTech Cohort 3",
+          "evaluationStage": "Technical Review",
+          "poc": "Sneha Iyer",
+          "startupSource": "Scout",
+          "startupStage": "Seed",
+          "createdBy": "Priya Sharma",
+          "createdAt": "2025-12-10",
+          "is_funded": true,
+          "investment_stage": "seed",
+          "investment_amount": 12000000,
+          "investment_date": "2026-01-15",
+          "top_line_revenue": 3500000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 2000000 },
+            { "type": "value_add", "amount": 1500000 }
+          ],
+          "mentors": [
+            { "id": "mentor-01", "name": "Vikram Desai" },
+            { "id": "mentor-02", "name": "Anita Bhatia" }
+          ],
+          "mentor_equity_value": 800000,
+          "follow_on_received": true,
+          "follow_on_amount": 5000000,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-005",
+          "name": "FinLedger",
+          "stage": "Mentor Alignment",
+          "eirId": "user-02",
+          "eirName": "Sneha Iyer",
+          "daysInStage": 5,
+          "founderSignalScore": 87,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-15",
+          "nextStep": "Mentor meeting scheduled for Feb 22",
+          "aiThesisSummary": "DeFi-to-TradFi bridge with strong institutional traction. $2M ARR, 40% MoM growth in pilot customers.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "WealthTech",
+          "program": "FinTech Cohort 2",
+          "evaluationStage": "Market Validation",
+          "poc": "Sneha Iyer",
+          "startupSource": "IB Referral",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Sneha Iyer",
+          "createdAt": "2025-10-05",
+          "is_funded": true,
+          "investment_stage": "seed",
+          "investment_amount": 8000000,
+          "investment_date": "2025-12-20",
+          "top_line_revenue": 2800000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 1500000 },
+            { "type": "mentor_equity", "amount": 800000 },
+            { "type": "invoice_equity", "amount": 500000 }
+          ],
+          "mentors": [
+            { "id": "mentor-03", "name": "Suresh Ramanathan" },
+            { "id": "mentor-04", "name": "Kavitha Nair" },
+            { "id": "mentor-05", "name": "Deepak Srinivasan" }
+          ],
+          "mentor_equity_value": 1200000,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-020",
+          "name": "QuickSettle",
+          "stage": "Due Diligence",
+          "eirId": "user-02",
+          "eirName": "Sneha Iyer",
+          "daysInStage": 12,
+          "founderSignalScore": 78,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-10",
+          "nextStep": "Address TO feedback on regulatory risk",
+          "aiThesisSummary": "Real-time settlement platform for SME invoices. Strong tech moat with patent-pending clearing algorithm.",
+          "toFeedback": "Need deeper analysis on regulatory risk in cross-border settlements. Check RBI compliance status.",
+          "pendingApproval": false,
+          "actionNeeded": "address_feedback",
+          "sector": "Payments",
+          "program": "FinTech Cohort 3",
+          "evaluationStage": "Regulatory Review",
+          "poc": "Sneha Iyer",
+          "startupSource": "Direct Application",
+          "startupStage": "Seed",
+          "createdBy": "Priya Sharma",
+          "createdAt": "2025-11-20",
+          "is_funded": true,
+          "investment_stage": "seed",
+          "investment_amount": 15000000,
+          "investment_date": "2026-01-05",
+          "top_line_revenue": 4200000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 2500000 },
+            { "type": "value_add", "amount": 1700000 }
+          ],
+          "mentors": [
+            { "id": "mentor-06", "name": "Rajesh Pillai" },
+            { "id": "mentor-07", "name": "Meenakshi Sundaram" }
+          ],
+          "mentor_equity_value": 600000,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-021",
+          "name": "CreditPulse",
+          "stage": "Under Review",
+          "eirId": "user-02",
+          "eirName": "Sneha Iyer",
+          "daysInStage": 4,
+          "founderSignalScore": 73,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-16",
+          "nextStep": "Schedule founder call",
+          "aiThesisSummary": "AI-powered credit scoring for gig workers. First-mover advantage in underserved segment.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": "schedule_call",
+          "sector": "Lending",
+          "program": "FinTech Cohort 3",
+          "evaluationStage": "Initial Screening",
+          "poc": "Sneha Iyer",
+          "startupSource": "Network Referral",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Sneha Iyer",
+          "createdAt": "2026-01-15",
+          "is_funded": false,
+          "investment_stage": null,
+          "investment_amount": null,
+          "investment_date": null,
+          "top_line_revenue": null,
+          "revenue_streams": [],
+          "mentors": [],
+          "mentor_equity_value": null,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": null,
+          "exit_amount": null
+        },
+        {
+          "id": "startup-022",
+          "name": "NeoBank Plus",
+          "stage": "Sourced",
+          "eirId": "user-02",
+          "eirName": "Sneha Iyer",
+          "daysInStage": 1,
+          "founderSignalScore": 65,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-19",
+          "nextStep": "Write initial evaluation memo",
+          "aiThesisSummary": "Neo-banking platform targeting Tier 2-3 cities. Interesting distribution play through kirana stores.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": "write_memo",
+          "sector": "Payments",
+          "program": "FinTech Cohort 4",
+          "evaluationStage": "Application Review",
+          "poc": "Sneha Iyer",
+          "startupSource": "Direct Application",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Ravi Kumar",
+          "createdAt": "2026-02-18",
+          "is_funded": false,
+          "investment_stage": null,
+          "investment_amount": null,
+          "investment_date": null,
+          "top_line_revenue": null,
+          "revenue_streams": [],
+          "mentors": [],
+          "mentor_equity_value": null,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": null,
+          "exit_amount": null
+        },
+        {
+          "id": "startup-011",
+          "name": "LendSmart",
+          "stage": "Under Review",
+          "eirId": "user-06",
+          "eirName": "Ravi Kumar",
+          "daysInStage": 8,
+          "founderSignalScore": 73,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-12",
+          "nextStep": "Complete market analysis",
+          "aiThesisSummary": "SME lending marketplace with automated underwriting. $500K MRR, strong unit economics.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Lending",
+          "program": "FinTech Cohort 3",
+          "evaluationStage": "Market Analysis",
+          "poc": "Ravi Kumar",
+          "startupSource": "Scout",
+          "startupStage": "Seed",
+          "createdBy": "Priya Sharma",
+          "createdAt": "2025-12-01",
+          "is_funded": true,
+          "investment_stage": "pre-seed",
+          "investment_amount": 3500000,
+          "investment_date": "2026-01-20",
+          "top_line_revenue": 800000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 500000 },
+            { "type": "value_add", "amount": 300000 }
+          ],
+          "mentors": [
+            { "id": "mentor-08", "name": "Arun Venkatesh" }
+          ],
+          "mentor_equity_value": 300000,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-023",
+          "name": "PayLoop",
+          "stage": "Due Diligence",
+          "eirId": "user-06",
+          "eirName": "Ravi Kumar",
+          "daysInStage": 18,
+          "founderSignalScore": 70,
+          "stagnationAlert": true,
+          "lastActionDate": "2026-02-02",
+          "nextStep": "Complete financial model review",
+          "aiThesisSummary": "Recurring payments orchestration for subscription businesses. Good tech but unclear go-to-market.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Payments",
+          "program": "FinTech Cohort 2",
+          "evaluationStage": "Financial Review",
+          "poc": "Ravi Kumar",
+          "startupSource": "IB Referral",
+          "startupStage": "Seed",
+          "createdBy": "Ravi Kumar",
+          "createdAt": "2025-09-15",
+          "is_funded": true,
+          "investment_stage": "seed",
+          "investment_amount": 10000000,
+          "investment_date": "2025-11-10",
+          "top_line_revenue": 1800000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 1000000 },
+            { "type": "invoice_equity", "amount": 800000 }
+          ],
+          "mentors": [
+            { "id": "mentor-09", "name": "Pradeep Malhotra" },
+            { "id": "mentor-10", "name": "Sunita Reddy" }
+          ],
+          "mentor_equity_value": 500000,
+          "follow_on_received": true,
+          "follow_on_amount": 4000000,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-024",
+          "name": "InsureFi",
+          "stage": "Sourced",
+          "eirId": "user-06",
+          "eirName": "Ravi Kumar",
+          "daysInStage": 6,
+          "founderSignalScore": 62,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-14",
+          "nextStep": "Initial screening call",
+          "aiThesisSummary": "Embedded insurance platform for digital lenders. Early stage but strong founding team.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": "schedule_call",
+          "sector": "InsurTech",
+          "program": "FinTech Cohort 4",
+          "evaluationStage": "Application Review",
+          "poc": "Ravi Kumar",
+          "startupSource": "Event",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Priya Sharma",
+          "createdAt": "2026-02-08",
+          "is_funded": false,
+          "investment_stage": null,
+          "investment_amount": null,
+          "investment_date": null,
+          "top_line_revenue": null,
+          "revenue_streams": [],
+          "mentors": [],
+          "mentor_equity_value": null,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": null,
+          "exit_amount": null
+        },
+        {
+          "id": "startup-025",
+          "name": "WealthGrid",
+          "stage": "Under Review",
+          "eirId": "user-06",
+          "eirName": "Ravi Kumar",
+          "daysInStage": 3,
+          "founderSignalScore": 76,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-17",
+          "nextStep": "Founder reference checks",
+          "aiThesisSummary": "Robo-advisory platform for HNI segment. Unique algorithmic approach with SEBI-registered status.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "WealthTech",
+          "program": "FinTech Cohort 3",
+          "evaluationStage": "Initial Screening",
+          "poc": "Ravi Kumar",
+          "startupSource": "Network Referral",
+          "startupStage": "Seed",
+          "createdBy": "Ravi Kumar",
+          "createdAt": "2026-01-25",
+          "is_funded": true,
+          "investment_stage": "pre-seed",
+          "investment_amount": 2500000,
+          "investment_date": "2026-02-10",
+          "top_line_revenue": 450000,
+          "revenue_streams": [
+            { "type": "value_add", "amount": 300000 },
+            { "type": "operator_vc", "amount": 150000 }
+          ],
+          "mentors": [
+            { "id": "mentor-11", "name": "Harish Gupta" }
+          ],
+          "mentor_equity_value": 200000,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-012",
+          "name": "InsureQuick",
+          "stage": "Sourced",
+          "eirId": "user-07",
+          "eirName": "Pooja Nambiar",
+          "daysInStage": 1,
+          "founderSignalScore": 65,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-19",
+          "nextStep": "Initial evaluation",
+          "aiThesisSummary": "Micro-insurance distribution via WhatsApp. Novel channel strategy for Tier 2-3 penetration.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": "write_memo",
+          "sector": "InsurTech",
+          "program": "FinTech Cohort 4",
+          "evaluationStage": "Application Review",
+          "poc": "Pooja Nambiar",
+          "startupSource": "Direct Application",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Pooja Nambiar",
+          "createdAt": "2026-02-18",
+          "is_funded": false,
+          "investment_stage": null,
+          "investment_amount": null,
+          "investment_date": null,
+          "top_line_revenue": null,
+          "revenue_streams": [],
+          "mentors": [],
+          "mentor_equity_value": null,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": null,
+          "exit_amount": null
+        },
+        {
+          "id": "startup-026",
+          "name": "SecurePay",
+          "stage": "Investor Coordination",
+          "eirId": "user-07",
+          "eirName": "Pooja Nambiar",
+          "daysInStage": 8,
+          "founderSignalScore": 85,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-13",
+          "nextStep": "Investor deck review with 3 funds",
+          "aiThesisSummary": "Fraud detection layer for UPI payments. Processing 2M txns/day with 99.7% accuracy. Strong IP moat.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Payments",
+          "program": "FinTech Cohort 1",
+          "evaluationStage": "Investor Readiness",
+          "poc": "Pooja Nambiar",
+          "startupSource": "Scout",
+          "startupStage": "Series A",
+          "createdBy": "Priya Sharma",
+          "createdAt": "2025-07-10",
+          "is_funded": true,
+          "investment_stage": "accelerated",
+          "investment_amount": 35000000,
+          "investment_date": "2025-08-25",
+          "top_line_revenue": 12000000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 5000000 },
+            { "type": "value_add", "amount": 3500000 },
+            { "type": "mentor_equity", "amount": 2000000 },
+            { "type": "invoice_equity", "amount": 1500000 }
+          ],
+          "mentors": [
+            { "id": "mentor-12", "name": "Siddharth Jain" },
+            { "id": "mentor-13", "name": "Nandini Rao" },
+            { "id": "mentor-14", "name": "Ashwin Murthy" }
+          ],
+          "mentor_equity_value": 3500000,
+          "follow_on_received": true,
+          "follow_on_amount": 15000000,
+          "exit_status": "exited",
+          "exit_amount": 85000000
+        },
+        {
+          "id": "startup-027",
+          "name": "TaxEasy",
+          "stage": "Due Diligence",
+          "eirId": "user-07",
+          "eirName": "Pooja Nambiar",
+          "daysInStage": 22,
+          "founderSignalScore": 72,
+          "stagnationAlert": true,
+          "lastActionDate": "2026-01-29",
+          "nextStep": "Awaiting founder financial docs",
+          "aiThesisSummary": "Automated GST compliance for small businesses. Large TAM but commoditized space.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Payments",
+          "program": "FinTech Cohort 2",
+          "evaluationStage": "Document Review",
+          "poc": "Pooja Nambiar",
+          "startupSource": "IB Referral",
+          "startupStage": "Seed",
+          "createdBy": "Pooja Nambiar",
+          "createdAt": "2025-10-20",
+          "is_funded": true,
+          "investment_stage": "seed",
+          "investment_amount": 7500000,
+          "investment_date": "2025-12-15",
+          "top_line_revenue": 1500000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 900000 },
+            { "type": "value_add", "amount": 600000 }
+          ],
+          "mentors": [
+            { "id": "mentor-15", "name": "Ramesh Iyer" },
+            { "id": "mentor-16", "name": "Lakshmi Prasad" }
+          ],
+          "mentor_equity_value": 400000,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-028",
+          "name": "MoneyFlow",
+          "stage": "TO Review",
+          "eirId": "user-07",
+          "eirName": "Pooja Nambiar",
+          "daysInStage": 2,
+          "founderSignalScore": 88,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-18",
+          "nextStep": "Awaiting TO approval",
+          "aiThesisSummary": "Cross-border remittance platform with blockchain settlement. 60% cheaper than traditional players.",
+          "toFeedback": null,
+          "pendingApproval": true,
+          "actionNeeded": null,
+          "sector": "Payments",
+          "program": "FinTech Cohort 3",
+          "evaluationStage": "Technical Review",
+          "poc": "Pooja Nambiar",
+          "startupSource": "Scout",
+          "startupStage": "Seed",
+          "createdBy": "Priya Sharma",
+          "createdAt": "2025-12-15",
+          "is_funded": true,
+          "investment_stage": "pre-seed",
+          "investment_amount": 4000000,
+          "investment_date": "2026-02-01",
+          "top_line_revenue": 600000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 400000 },
+            { "type": "value_add", "amount": 200000 }
+          ],
+          "mentors": [
+            { "id": "mentor-17", "name": "Gopal Krishnamurthy" }
+          ],
+          "mentor_equity_value": 250000,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-029",
+          "name": "CapitalBridge",
+          "stage": "Under Review",
+          "eirId": "user-07",
+          "eirName": "Pooja Nambiar",
+          "daysInStage": 15,
+          "founderSignalScore": 69,
+          "stagnationAlert": true,
+          "lastActionDate": "2026-02-05",
+          "nextStep": "Pending deeper market analysis",
+          "aiThesisSummary": "Invoice factoring marketplace connecting MSMEs with institutional buyers. Decent traction but unit economics need work.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Lending",
+          "program": "FinTech Cohort 3",
+          "evaluationStage": "Market Analysis",
+          "poc": "Pooja Nambiar",
+          "startupSource": "Network Referral",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Pooja Nambiar",
+          "createdAt": "2025-12-20",
+          "is_funded": true,
+          "investment_stage": "pre-seed",
+          "investment_amount": 2000000,
+          "investment_date": "2026-01-28",
+          "top_line_revenue": 350000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 200000 },
+            { "type": "invoice_equity", "amount": 150000 }
+          ],
+          "mentors": [
+            { "id": "mentor-18", "name": "Tanvi Sharma" }
+          ],
+          "mentor_equity_value": 150000,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": "active",
+          "exit_amount": null
+        }
+      ],
+      "pendingApprovals": [
+        {
+          "startupId": "startup-002",
+          "startupName": "PayBridge",
+          "eirId": "user-02",
+          "eirName": "Sneha Iyer",
+          "fromStage": "Due Diligence",
+          "toStage": "TO Review",
+          "requestedAt": "2026-02-17T10:30:00Z",
+          "eirNotes": "Strong payments infrastructure play. 3x YoY revenue growth with clear product-market fit in cross-border merchant settlements. Founding team has deep domain expertise (ex-Razorpay, ex-PhonePe). Recommend progression.",
+          "founderSignalScore": 91
+        },
+        {
+          "startupId": "startup-028",
+          "startupName": "MoneyFlow",
+          "eirId": "user-07",
+          "eirName": "Pooja Nambiar",
+          "fromStage": "Due Diligence",
+          "toStage": "TO Review",
+          "requestedAt": "2026-02-18T14:15:00Z",
+          "eirNotes": "Impressive cross-border remittance solution with clear regulatory moat. Blockchain-based settlement is 60% cheaper than traditional rails. Strong institutional interest from 3 banks. Ready for mentor alignment.",
+          "founderSignalScore": 88
+        }
+      ],
+      "investorReady": [
+        {
+          "startupId": "startup-005",
+          "startupName": "FinLedger",
+          "stage": "Mentor Alignment",
+          "founderSignalScore": 87,
+          "eirName": "Sneha Iyer",
+          "sector": "WealthTech",
+          "daysInStage": 5
+        },
+        {
+          "startupId": "startup-026",
+          "startupName": "SecurePay",
+          "stage": "Investor Coordination",
+          "founderSignalScore": 85,
+          "eirName": "Pooja Nambiar",
+          "sector": "Payments",
+          "daysInStage": 8
+        }
+      ]
+    },
+    {
+      "id": "thesis-02",
+      "name": "HealthTech & Biotech",
+      "sectorTags": [
+        "Digital Health",
+        "MedTech",
+        "Diagnostics",
+        "Pharma"
+      ],
+      "ownerId": "user-11",
+      "ownerName": "Dr. Amit Verma",
+      "createdAt": "2025-06-01T00:00:00Z",
+      "metrics": {
+        "totalActive": 9,
+        "conversionRate": 12,
+        "avgDaysToFunded": 78,
+        "intakeThisMonth": 2,
+        "stagnationAlerts": 1,
+        "stageDistribution": [
+          {
+            "stage": "Sourced",
+            "count": 2
+          },
+          {
+            "stage": "Under Review",
+            "count": 3
+          },
+          {
+            "stage": "Due Diligence",
+            "count": 2
+          },
+          {
+            "stage": "TO Review",
+            "count": 0
+          },
+          {
+            "stage": "Mentor Alignment",
+            "count": 1
+          },
+          {
+            "stage": "Investor Coordination",
+            "count": 0
+          },
+          {
+            "stage": "Onboarded",
+            "count": 1
+          }
+        ],
+        "monthlyIntake": [
+          {
+            "month": "Sep 2025",
+            "count": 3
+          },
+          {
+            "month": "Oct 2025",
+            "count": 2
+          },
+          {
+            "month": "Nov 2025",
+            "count": 4
+          },
+          {
+            "month": "Dec 2025",
+            "count": 3
+          },
+          {
+            "month": "Jan 2026",
+            "count": 5
+          },
+          {
+            "month": "Feb 2026",
+            "count": 2
+          }
+        ],
+        "monthlyFunded": [
+          {
+            "month": "Sep 2025",
+            "count": 0
+          },
+          {
+            "month": "Oct 2025",
+            "count": 0
+          },
+          {
+            "month": "Nov 2025",
+            "count": 1
+          },
+          {
+            "month": "Dec 2025",
+            "count": 0
+          },
+          {
+            "month": "Jan 2026",
+            "count": 0
+          },
+          {
+            "month": "Feb 2026",
+            "count": 0
+          }
+        ]
+      },
+      "eirs": [
+        {
+          "id": "user-03",
+          "name": "Arjun Kapoor",
+          "avatarUrl": null,
+          "activeStartups": 6,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Under Review",
+              "count": 2
+            },
+            {
+              "stage": "Due Diligence",
+              "count": 2
+            },
+            {
+              "stage": "Mentor Alignment",
+              "count": 1
+            },
+            {
+              "stage": "Onboarded",
+              "count": 1
+            }
+          ],
+          "pendingActions": 2,
+          "avgDaysPerStartup": 10
+        },
+        {
+          "id": "user-08",
+          "name": "Nisha Agarwal",
+          "avatarUrl": null,
+          "activeStartups": 3,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Sourced",
+              "count": 2
+            },
+            {
+              "stage": "Under Review",
+              "count": 1
+            }
+          ],
+          "pendingActions": 1,
+          "avgDaysPerStartup": 5
+        }
+      ],
+      "startups": [
+        {
+          "id": "startup-003",
+          "name": "MediTrack Health",
+          "stage": "Under Review",
+          "eirId": "user-03",
+          "eirName": "Arjun Kapoor",
+          "daysInStage": 18,
+          "founderSignalScore": 74,
+          "stagnationAlert": true,
+          "lastActionDate": "2026-02-02",
+          "nextStep": "Complete clinical validation review",
+          "aiThesisSummary": "Remote patient monitoring for chronic care. Strong clinical evidence but slow enterprise sales cycle.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Digital Health",
+          "program": "HealthTech Cohort 2",
+          "evaluationStage": "Clinical Validation",
+          "poc": "Arjun Kapoor",
+          "startupSource": "IB Referral",
+          "startupStage": "Seed",
+          "createdBy": "Dr. Amit Verma",
+          "createdAt": "2025-10-10",
+          "is_funded": true,
+          "investment_stage": "pre-seed",
+          "investment_amount": 3000000,
+          "investment_date": "2025-12-08",
+          "top_line_revenue": 700000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 400000 },
+            { "type": "value_add", "amount": 300000 }
+          ],
+          "mentors": [
+            { "id": "mentor-19", "name": "Dr. Raghav Menon" },
+            { "id": "mentor-20", "name": "Aparna Chatterjee" }
+          ],
+          "mentor_equity_value": 350000,
+          "follow_on_received": true,
+          "follow_on_amount": 2000000,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-010",
+          "name": "WellNest",
+          "stage": "Due Diligence",
+          "eirId": "user-03",
+          "eirName": "Arjun Kapoor",
+          "daysInStage": 7,
+          "founderSignalScore": 76,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-13",
+          "nextStep": "Review financial projections",
+          "aiThesisSummary": "Mental health platform with AI-driven therapy matching. 80K MAU with strong retention metrics.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Digital Health",
+          "program": "HealthTech Cohort 2",
+          "evaluationStage": "Market Assessment",
+          "poc": "Arjun Kapoor",
+          "startupSource": "Direct Application",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Arjun Kapoor",
+          "createdAt": "2025-12-05",
+          "is_funded": true,
+          "investment_stage": "seed",
+          "investment_amount": 9000000,
+          "investment_date": "2026-01-22",
+          "top_line_revenue": 2200000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 1200000 },
+            { "type": "mentor_equity", "amount": 600000 },
+            { "type": "value_add", "amount": 400000 }
+          ],
+          "mentors": [
+            { "id": "mentor-21", "name": "Dr. Swati Kulkarni" },
+            { "id": "mentor-22", "name": "Nikhil Bose" }
+          ],
+          "mentor_equity_value": 700000,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-013",
+          "name": "DiagnosAI",
+          "stage": "Sourced",
+          "eirId": "user-08",
+          "eirName": "Nisha Agarwal",
+          "daysInStage": 3,
+          "founderSignalScore": 70,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-17",
+          "nextStep": "Schedule initial call",
+          "aiThesisSummary": "AI-powered diagnostic imaging for rural clinics. Partnership with AIIMS for training data.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": "schedule_call",
+          "sector": "Diagnostics",
+          "program": "HealthTech Cohort 3",
+          "evaluationStage": "Application Review",
+          "poc": "Nisha Agarwal",
+          "startupSource": "Event",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Nisha Agarwal",
+          "createdAt": "2026-02-14",
+          "is_funded": false,
+          "investment_stage": null,
+          "investment_amount": null,
+          "investment_date": null,
+          "top_line_revenue": null,
+          "revenue_streams": [],
+          "mentors": [],
+          "mentor_equity_value": null,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": null,
+          "exit_amount": null
+        }
+      ],
+      "pendingApprovals": [],
+      "investorReady": [
+        {
+          "startupId": "startup-030",
+          "startupName": "VitalSign Pro",
+          "stage": "Mentor Alignment",
+          "founderSignalScore": 82,
+          "eirName": "Arjun Kapoor",
+          "sector": "MedTech",
+          "daysInStage": 7
+        }
+      ]
+    },
+    {
+      "id": "thesis-03",
+      "name": "Climate & Sustainability",
+      "sectorTags": [
+        "CleanTech",
+        "AgriTech",
+        "Carbon",
+        "Circular Economy"
+      ],
+      "ownerId": "user-12",
+      "ownerName": "Karthik Rao",
+      "createdAt": "2025-08-15T00:00:00Z",
+      "metrics": {
+        "totalActive": 7,
+        "conversionRate": 22,
+        "avgDaysToFunded": 55,
+        "intakeThisMonth": 3,
+        "stagnationAlerts": 0,
+        "stageDistribution": [
+          {
+            "stage": "Sourced",
+            "count": 1
+          },
+          {
+            "stage": "Under Review",
+            "count": 1
+          },
+          {
+            "stage": "Due Diligence",
+            "count": 2
+          },
+          {
+            "stage": "TO Review",
+            "count": 0
+          },
+          {
+            "stage": "Mentor Alignment",
+            "count": 1
+          },
+          {
+            "stage": "Investor Coordination",
+            "count": 1
+          },
+          {
+            "stage": "Onboarded",
+            "count": 1
+          }
+        ],
+        "monthlyIntake": [
+          {
+            "month": "Sep 2025",
+            "count": 2
+          },
+          {
+            "month": "Oct 2025",
+            "count": 3
+          },
+          {
+            "month": "Nov 2025",
+            "count": 2
+          },
+          {
+            "month": "Dec 2025",
+            "count": 4
+          },
+          {
+            "month": "Jan 2026",
+            "count": 3
+          },
+          {
+            "month": "Feb 2026",
+            "count": 3
+          }
+        ],
+        "monthlyFunded": [
+          {
+            "month": "Sep 2025",
+            "count": 0
+          },
+          {
+            "month": "Oct 2025",
+            "count": 1
+          },
+          {
+            "month": "Nov 2025",
+            "count": 1
+          },
+          {
+            "month": "Dec 2025",
+            "count": 0
+          },
+          {
+            "month": "Jan 2026",
+            "count": 0
+          },
+          {
+            "month": "Feb 2026",
+            "count": 1
+          }
+        ]
+      },
+      "eirs": [
+        {
+          "id": "user-01",
+          "name": "Rahul Mehta",
+          "avatarUrl": null,
+          "activeStartups": 4,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Due Diligence",
+              "count": 1
+            },
+            {
+              "stage": "Mentor Alignment",
+              "count": 1
+            },
+            {
+              "stage": "Investor Coordination",
+              "count": 1
+            },
+            {
+              "stage": "Onboarded",
+              "count": 1
+            }
+          ],
+          "pendingActions": 1,
+          "avgDaysPerStartup": 7
+        },
+        {
+          "id": "user-09",
+          "name": "Divya Krishnan",
+          "avatarUrl": null,
+          "activeStartups": 3,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Sourced",
+              "count": 1
+            },
+            {
+              "stage": "Under Review",
+              "count": 1
+            },
+            {
+              "stage": "Due Diligence",
+              "count": 1
+            }
+          ],
+          "pendingActions": 1,
+          "avgDaysPerStartup": 4
+        }
+      ],
+      "startups": [
+        {
+          "id": "startup-001",
+          "name": "GreenStack AI",
+          "stage": "Due Diligence",
+          "eirId": "user-01",
+          "eirName": "Rahul Mehta",
+          "daysInStage": 6,
+          "founderSignalScore": 82,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-14",
+          "nextStep": "Technical deep-dive with CTO",
+          "aiThesisSummary": "AI-optimized carbon credit marketplace. First-mover in verified carbon offset trading for Indian SMEs.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": "schedule_call",
+          "sector": "Carbon",
+          "program": "Climate Cohort 1",
+          "evaluationStage": "Impact Assessment",
+          "poc": "Rahul Mehta",
+          "startupSource": "Scout",
+          "startupStage": "Seed",
+          "createdBy": "Karthik Rao",
+          "createdAt": "2025-11-01",
+          "is_funded": true,
+          "investment_stage": "seed",
+          "investment_amount": 11000000,
+          "investment_date": "2025-12-28",
+          "top_line_revenue": 3200000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 1800000 },
+            { "type": "value_add", "amount": 900000 },
+            { "type": "invoice_equity", "amount": 500000 }
+          ],
+          "mentors": [
+            { "id": "mentor-23", "name": "Vivek Chandrasekhar" },
+            { "id": "mentor-24", "name": "Poornima Devi" }
+          ],
+          "mentor_equity_value": 900000,
+          "follow_on_received": true,
+          "follow_on_amount": 6000000,
+          "exit_status": "active",
+          "exit_amount": null
+        },
+        {
+          "id": "startup-006",
+          "name": "AgroSense",
+          "stage": "Investor Coordination",
+          "eirId": "user-01",
+          "eirName": "Rahul Mehta",
+          "daysInStage": 10,
+          "founderSignalScore": 79,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-11",
+          "nextStep": "Investor intro calls this week",
+          "aiThesisSummary": "Precision agriculture with IoT sensors. 5K+ farmer deployments with measurable yield improvement.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "AgriTech",
+          "program": "Climate Cohort 1",
+          "evaluationStage": "Investor Matching",
+          "poc": "Rahul Mehta",
+          "startupSource": "Network Referral",
+          "startupStage": "Series A",
+          "createdBy": "Rahul Mehta",
+          "createdAt": "2025-08-20",
+          "is_funded": true,
+          "investment_stage": "accelerated",
+          "investment_amount": 42000000,
+          "investment_date": "2025-10-05",
+          "top_line_revenue": 18000000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 5000000 },
+            { "type": "value_add", "amount": 4500000 },
+            { "type": "mentor_equity", "amount": 3500000 },
+            { "type": "invoice_equity", "amount": 5000000 }
+          ],
+          "mentors": [
+            { "id": "mentor-25", "name": "Kiran Patel" },
+            { "id": "mentor-26", "name": "Jaya Subramaniam" },
+            { "id": "mentor-27", "name": "Mohan Das" }
+          ],
+          "mentor_equity_value": 4500000,
+          "follow_on_received": true,
+          "follow_on_amount": 20000000,
+          "exit_status": "exited",
+          "exit_amount": 120000000
+        }
+      ],
+      "pendingApprovals": [],
+      "investorReady": [
+        {
+          "startupId": "startup-006",
+          "startupName": "AgroSense",
+          "stage": "Investor Coordination",
+          "founderSignalScore": 79,
+          "eirName": "Rahul Mehta",
+          "sector": "AgriTech",
+          "daysInStage": 10
+        }
+      ]
+    },
+    {
+      "id": "thesis-04",
+      "name": "SaaS & Enterprise",
+      "sectorTags": [
+        "B2B SaaS",
+        "DevTools",
+        "Enterprise AI",
+        "Productivity"
+      ],
+      "ownerId": "user-13",
+      "ownerName": "Neha Kulkarni",
+      "createdAt": "2025-06-01T00:00:00Z",
+      "metrics": {
+        "totalActive": 11,
+        "conversionRate": 15,
+        "avgDaysToFunded": 70,
+        "intakeThisMonth": 5,
+        "stagnationAlerts": 1,
+        "stageDistribution": [
+          {
+            "stage": "Sourced",
+            "count": 3
+          },
+          {
+            "stage": "Under Review",
+            "count": 3
+          },
+          {
+            "stage": "Due Diligence",
+            "count": 2
+          },
+          {
+            "stage": "TO Review",
+            "count": 1
+          },
+          {
+            "stage": "Mentor Alignment",
+            "count": 0
+          },
+          {
+            "stage": "Investor Coordination",
+            "count": 1
+          },
+          {
+            "stage": "Onboarded",
+            "count": 1
+          }
+        ],
+        "monthlyIntake": [
+          {
+            "month": "Sep 2025",
+            "count": 4
+          },
+          {
+            "month": "Oct 2025",
+            "count": 6
+          },
+          {
+            "month": "Nov 2025",
+            "count": 3
+          },
+          {
+            "month": "Dec 2025",
+            "count": 5
+          },
+          {
+            "month": "Jan 2026",
+            "count": 7
+          },
+          {
+            "month": "Feb 2026",
+            "count": 5
+          }
+        ],
+        "monthlyFunded": [
+          {
+            "month": "Sep 2025",
+            "count": 1
+          },
+          {
+            "month": "Oct 2025",
+            "count": 0
+          },
+          {
+            "month": "Nov 2025",
+            "count": 1
+          },
+          {
+            "month": "Dec 2025",
+            "count": 0
+          },
+          {
+            "month": "Jan 2026",
+            "count": 1
+          },
+          {
+            "month": "Feb 2026",
+            "count": 0
+          }
+        ]
+      },
+      "eirs": [
+        {
+          "id": "user-04",
+          "name": "Meera Joshi",
+          "avatarUrl": null,
+          "activeStartups": 7,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Sourced",
+              "count": 2
+            },
+            {
+              "stage": "Under Review",
+              "count": 2
+            },
+            {
+              "stage": "Due Diligence",
+              "count": 1
+            },
+            {
+              "stage": "TO Review",
+              "count": 1
+            },
+            {
+              "stage": "Investor Coordination",
+              "count": 1
+            }
+          ],
+          "pendingActions": 3,
+          "avgDaysPerStartup": 9
+        },
+        {
+          "id": "user-14",
+          "name": "Sanjay Reddy",
+          "avatarUrl": null,
+          "activeStartups": 4,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Sourced",
+              "count": 1
+            },
+            {
+              "stage": "Under Review",
+              "count": 1
+            },
+            {
+              "stage": "Due Diligence",
+              "count": 1
+            },
+            {
+              "stage": "Onboarded",
+              "count": 1
+            }
+          ],
+          "pendingActions": 1,
+          "avgDaysPerStartup": 6
+        }
+      ],
+      "startups": [
+        {
+          "id": "startup-004",
+          "name": "CloudKitchen Pro",
+          "stage": "Sourced",
+          "eirId": "user-04",
+          "eirName": "Meera Joshi",
+          "daysInStage": 2,
+          "founderSignalScore": 68,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-18",
+          "nextStep": "Initial evaluation",
+          "aiThesisSummary": "Cloud kitchen management SaaS with integrated supply chain optimization.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": "write_memo",
+          "sector": "B2B SaaS",
+          "program": "SaaS Cohort 3",
+          "evaluationStage": "Application Review",
+          "poc": "Meera Joshi",
+          "startupSource": "Direct Application",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Meera Joshi",
+          "createdAt": "2026-02-16",
+          "is_funded": false,
+          "investment_stage": null,
+          "investment_amount": null,
+          "investment_date": null,
+          "top_line_revenue": null,
+          "revenue_streams": [],
+          "mentors": [],
+          "mentor_equity_value": null,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": null,
+          "exit_amount": null
+        },
+        {
+          "id": "startup-008",
+          "name": "EduNxt",
+          "stage": "Onboarded",
+          "eirId": "user-14",
+          "eirName": "Sanjay Reddy",
+          "daysInStage": 0,
+          "founderSignalScore": 72,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-19",
+          "nextStep": "Post-investment support",
+          "aiThesisSummary": "Enterprise LMS with AI-powered content personalization for corporate training.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Enterprise AI",
+          "program": "SaaS Cohort 1",
+          "evaluationStage": "Post-Investment",
+          "poc": "Sanjay Reddy",
+          "startupSource": "IB Referral",
+          "startupStage": "Series A",
+          "createdBy": "Neha Kulkarni",
+          "createdAt": "2025-06-15",
+          "is_funded": true,
+          "investment_stage": "accelerated",
+          "investment_amount": 28000000,
+          "investment_date": "2025-07-20",
+          "top_line_revenue": 9500000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 4000000 },
+            { "type": "value_add", "amount": 2800000 },
+            { "type": "mentor_equity", "amount": 1500000 },
+            { "type": "invoice_equity", "amount": 1200000 }
+          ],
+          "mentors": [
+            { "id": "mentor-28", "name": "Anand Mahajan" },
+            { "id": "mentor-29", "name": "Rekha Tiwari" },
+            { "id": "mentor-30", "name": "Sameer Vohra" }
+          ],
+          "mentor_equity_value": 2800000,
+          "follow_on_received": true,
+          "follow_on_amount": 12000000,
+          "exit_status": "exited",
+          "exit_amount": 95000000
+        }
+      ],
+      "pendingApprovals": [
+        {
+          "startupId": "startup-031",
+          "startupName": "DevFlow",
+          "eirId": "user-04",
+          "eirName": "Meera Joshi",
+          "fromStage": "Due Diligence",
+          "toStage": "TO Review",
+          "requestedAt": "2026-02-19T09:00:00Z",
+          "eirNotes": "Developer productivity tool with strong OSS community. 15K GitHub stars, $200K MRR from enterprise tier.",
+          "founderSignalScore": 83
+        }
+      ],
+      "investorReady": [
+        {
+          "startupId": "startup-032",
+          "startupName": "DataPipe",
+          "stage": "Investor Coordination",
+          "founderSignalScore": 80,
+          "eirName": "Meera Joshi",
+          "sector": "DevTools",
+          "daysInStage": 12
+        }
+      ]
+    },
+    {
+      "id": "thesis-05",
+      "name": "Consumer & D2C",
+      "sectorTags": [
+        "D2C Brands",
+        "Marketplace",
+        "Social Commerce",
+        "Lifestyle"
+      ],
+      "ownerId": "user-15",
+      "ownerName": "Radhika Sen",
+      "createdAt": "2025-09-01T00:00:00Z",
+      "metrics": {
+        "totalActive": 5,
+        "conversionRate": 10,
+        "avgDaysToFunded": 85,
+        "intakeThisMonth": 1,
+        "stagnationAlerts": 1,
+        "stageDistribution": [
+          {
+            "stage": "Sourced",
+            "count": 1
+          },
+          {
+            "stage": "Under Review",
+            "count": 2
+          },
+          {
+            "stage": "Due Diligence",
+            "count": 1
+          },
+          {
+            "stage": "TO Review",
+            "count": 0
+          },
+          {
+            "stage": "Mentor Alignment",
+            "count": 0
+          },
+          {
+            "stage": "Investor Coordination",
+            "count": 0
+          },
+          {
+            "stage": "Onboarded",
+            "count": 1
+          }
+        ],
+        "monthlyIntake": [
+          {
+            "month": "Sep 2025",
+            "count": 2
+          },
+          {
+            "month": "Oct 2025",
+            "count": 1
+          },
+          {
+            "month": "Nov 2025",
+            "count": 3
+          },
+          {
+            "month": "Dec 2025",
+            "count": 2
+          },
+          {
+            "month": "Jan 2026",
+            "count": 2
+          },
+          {
+            "month": "Feb 2026",
+            "count": 1
+          }
+        ],
+        "monthlyFunded": [
+          {
+            "month": "Sep 2025",
+            "count": 0
+          },
+          {
+            "month": "Oct 2025",
+            "count": 0
+          },
+          {
+            "month": "Nov 2025",
+            "count": 0
+          },
+          {
+            "month": "Dec 2025",
+            "count": 1
+          },
+          {
+            "month": "Jan 2026",
+            "count": 0
+          },
+          {
+            "month": "Feb 2026",
+            "count": 0
+          }
+        ]
+      },
+      "eirs": [
+        {
+          "id": "user-04",
+          "name": "Meera Joshi",
+          "avatarUrl": null,
+          "activeStartups": 3,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Under Review",
+              "count": 2
+            },
+            {
+              "stage": "Onboarded",
+              "count": 1
+            }
+          ],
+          "pendingActions": 1,
+          "avgDaysPerStartup": 12
+        },
+        {
+          "id": "user-02",
+          "name": "Sneha Iyer",
+          "avatarUrl": null,
+          "activeStartups": 2,
+          "maxCapacity": 8,
+          "stageBreakdown": [
+            {
+              "stage": "Sourced",
+              "count": 1
+            },
+            {
+              "stage": "Due Diligence",
+              "count": 1
+            }
+          ],
+          "pendingActions": 1,
+          "avgDaysPerStartup": 7
+        }
+      ],
+      "startups": [
+        {
+          "id": "startup-007",
+          "name": "StyleBox",
+          "stage": "Under Review",
+          "eirId": "user-04",
+          "eirName": "Meera Joshi",
+          "daysInStage": 22,
+          "founderSignalScore": 55,
+          "stagnationAlert": true,
+          "lastActionDate": "2026-01-29",
+          "nextStep": "Decision on whether to continue evaluation",
+          "aiThesisSummary": "Subscription fashion box for Gen-Z. High churn rate and unclear unit economics.",
+          "toFeedback": "Unit economics don't hold up at current CAC. Need 3x improvement in retention to proceed.",
+          "pendingApproval": false,
+          "actionNeeded": "address_feedback",
+          "sector": "D2C Brands",
+          "program": "Consumer Cohort 1",
+          "evaluationStage": "Unit Economics Review",
+          "poc": "Meera Joshi",
+          "startupSource": "Scout",
+          "startupStage": "Seed",
+          "createdBy": "Radhika Sen",
+          "createdAt": "2025-09-10",
+          "is_funded": false,
+          "investment_stage": null,
+          "investment_amount": null,
+          "investment_date": null,
+          "top_line_revenue": null,
+          "revenue_streams": [],
+          "mentors": [],
+          "mentor_equity_value": null,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": null,
+          "exit_amount": null
+        },
+        {
+          "id": "startup-033",
+          "name": "FreshDrop",
+          "stage": "Sourced",
+          "eirId": "user-02",
+          "eirName": "Sneha Iyer",
+          "daysInStage": 3,
+          "founderSignalScore": 64,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-17",
+          "nextStep": "Write initial evaluation memo",
+          "aiThesisSummary": "Farm-to-doorstep fresh produce delivery. Interesting cold-chain innovation but hyper-local model.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": "write_memo",
+          "sector": "D2C Brands",
+          "program": "Consumer Cohort 2",
+          "evaluationStage": "Application Review",
+          "poc": "Sneha Iyer",
+          "startupSource": "Direct Application",
+          "startupStage": "Pre-Seed",
+          "createdBy": "Sneha Iyer",
+          "createdAt": "2026-02-14",
+          "is_funded": false,
+          "investment_stage": null,
+          "investment_amount": null,
+          "investment_date": null,
+          "top_line_revenue": null,
+          "revenue_streams": [],
+          "mentors": [],
+          "mentor_equity_value": null,
+          "follow_on_received": false,
+          "follow_on_amount": null,
+          "exit_status": null,
+          "exit_amount": null
+        },
+        {
+          "id": "startup-034",
+          "name": "GlowUp",
+          "stage": "Due Diligence",
+          "eirId": "user-02",
+          "eirName": "Sneha Iyer",
+          "daysInStage": 9,
+          "founderSignalScore": 71,
+          "stagnationAlert": false,
+          "lastActionDate": "2026-02-11",
+          "nextStep": "Complete competitor analysis",
+          "aiThesisSummary": "Personalized skincare brand using AI skin analysis. Growing 25% MoM with 4.6-star ratings.",
+          "toFeedback": null,
+          "pendingApproval": false,
+          "actionNeeded": null,
+          "sector": "Lifestyle",
+          "program": "Consumer Cohort 2",
+          "evaluationStage": "Competitor Analysis",
+          "poc": "Sneha Iyer",
+          "startupSource": "Network Referral",
+          "startupStage": "Seed",
+          "createdBy": "Radhika Sen",
+          "createdAt": "2025-12-01",
+          "is_funded": true,
+          "investment_stage": "seed",
+          "investment_amount": 6000000,
+          "investment_date": "2026-01-10",
+          "top_line_revenue": 1600000,
+          "revenue_streams": [
+            { "type": "operator_vc", "amount": 800000 },
+            { "type": "value_add", "amount": 500000 },
+            { "type": "mentor_equity", "amount": 300000 }
+          ],
+          "mentors": [
+            { "id": "mentor-31", "name": "Pallavi Hegde" },
+            { "id": "mentor-32", "name": "Rohit Saxena" }
+          ],
+          "mentor_equity_value": 500000,
+          "follow_on_received": true,
+          "follow_on_amount": 3000000,
+          "exit_status": "active",
+          "exit_amount": null
+        }
+      ],
+      "pendingApprovals": [],
+      "investorReady": []
+    }
+  ]
+}

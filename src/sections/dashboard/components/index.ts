@@ -1,0 +1,7 @@
+export { ScoutDashboardPanel } from './ScoutDashboardPanel'
+export { EirDashboardPanel } from './EirDashboardPanel'
+export { ThesisOwnerDashboardPanel } from './ThesisOwnerDashboardPanel'
+export { ProgramManagerDashboardPanel } from './ProgramManagerDashboardPanel'
+export { InvestmentAnalystDashboardPanel } from './InvestmentAnalystDashboardPanel'
+export { AdminDashboardPanel } from './AdminDashboardPanel'
+export { MainDashboardPanel } from './MainDashboardPanel'

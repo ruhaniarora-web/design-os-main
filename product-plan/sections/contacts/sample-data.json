@@ -1,0 +1,402 @@
+{
+  "_meta": {
+    "models": {
+      "Contact": "Full contact record with personal, professional, and relationship data",
+      "ContactFilters": "Active filter state for the contacts list"
+    },
+    "relationships": [
+      "Contact → AssociatedStartup (many-to-many)",
+      "Contact → SectorTag (many-to-many)",
+      "Contact → ActivityEntry (one-to-many)",
+      "Contact → ContactNote (one-to-many)"
+    ]
+  },
+  "contactTypes": ["Founder", "Mentor", "Corporate Partner", "Investor", "EIR", "Thesis Owner", "Other"],
+  "sectors": ["FinTech", "EdTech", "HealthTech", "CleanTech", "AI/ML", "SaaS", "AgriTech", "DeepTech", "D2C", "Logistics"],
+  "locations": ["Bangalore", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune", "Gurgaon", "Noida"],
+  "allTags": ["Active", "Hot Lead", "Key Mentor", "Board Member", "VIP", "Follow Up", "Inactive", "New"],
+  "contacts": [
+    {
+      "id": "contact-001",
+      "name": "Priya Sharma",
+      "contactType": "Founder",
+      "email": "priya@greenstack.ai",
+      "phone": "+91-9876543210",
+      "profilePicture": null,
+      "company": "GreenStack AI",
+      "role": "Founder & CEO",
+      "linkedinUrl": "https://linkedin.com/in/priyasharma",
+      "location": "Bangalore",
+      "associatedStartups": [{ "id": "startup-001", "name": "GreenStack AI", "stage": "Due Diligence" }],
+      "sectors": ["AI/ML", "CleanTech"],
+      "addedDate": "2025-08-15",
+      "lastInteraction": "2026-02-19",
+      "tags": ["Active", "Hot Lead"],
+      "notes": [{ "id": "n1", "author": "Ravi Kumar", "date": "2026-02-19", "text": "Had a great pitch session. Strong technical background." }],
+      "activityTimeline": [
+        { "id": "a1", "description": "Completed due diligence review with EIR team", "date": "2026-02-19", "type": "meeting" },
+        { "id": "a2", "description": "Submitted pitch deck for GreenStack AI", "date": "2026-02-10", "type": "general" }
+      ]
+    },
+    {
+      "id": "contact-002",
+      "name": "Arjun Mehta",
+      "contactType": "Mentor",
+      "email": "arjun.mehta@techventures.in",
+      "phone": "+91-9812345670",
+      "profilePicture": null,
+      "company": "TechVentures India",
+      "role": "Managing Partner",
+      "linkedinUrl": "https://linkedin.com/in/arjunmehta",
+      "location": "Mumbai",
+      "associatedStartups": [
+        { "id": "startup-001", "name": "GreenStack AI", "stage": "Due Diligence" },
+        { "id": "startup-003", "name": "PayBridge", "stage": "Under Review" },
+        { "id": "startup-007", "name": "UrbanDash", "stage": "Sourced" }
+      ],
+      "sectors": ["FinTech", "SaaS", "AI/ML"],
+      "addedDate": "2025-03-20",
+      "lastInteraction": "2026-02-17",
+      "tags": ["Key Mentor", "Active"],
+      "notes": [{ "id": "n2", "author": "Admin", "date": "2026-01-15", "text": "Excellent mentor with deep FinTech expertise. Very responsive." }],
+      "activityTimeline": [
+        { "id": "a3", "description": "Attended mentor call with GreenStack AI", "date": "2026-02-17", "type": "meeting" },
+        { "id": "a4", "description": "Reviewed PayBridge application", "date": "2026-02-05", "type": "general" }
+      ]
+    },
+    {
+      "id": "contact-003",
+      "name": "Neha Kapoor",
+      "contactType": "Investor",
+      "email": "neha@capitalfirst.vc",
+      "phone": "+91-9988776655",
+      "profilePicture": null,
+      "company": "Capital First VC",
+      "role": "General Partner",
+      "linkedinUrl": "https://linkedin.com/in/nehakapoor",
+      "location": "Delhi",
+      "associatedStartups": [
+        { "id": "startup-002", "name": "MedAssist Pro", "stage": "Investor Coordination" },
+        { "id": "startup-005", "name": "EduNova", "stage": "Onboarded" }
+      ],
+      "sectors": ["HealthTech", "EdTech", "DeepTech"],
+      "addedDate": "2025-05-10",
+      "lastInteraction": "2026-02-20",
+      "tags": ["VIP", "Active"],
+      "notes": [{ "id": "n3", "author": "Ravi Kumar", "date": "2026-02-20", "text": "Invested ₹1.5Cr in MedAssist Pro. Interested in more HealthTech deals." }],
+      "activityTimeline": [
+        { "id": "a5", "description": "Invested ₹1.5Cr in MedAssist Pro", "date": "2026-02-20", "type": "investment" },
+        { "id": "a6", "description": "Attended investor pitch day", "date": "2026-01-28", "type": "meeting" }
+      ]
+    },
+    {
+      "id": "contact-004",
+      "name": "Ravi Kumar",
+      "contactType": "EIR",
+      "email": "ravi.kumar@indiaaccelerator.com",
+      "phone": "+91-9871234560",
+      "profilePicture": null,
+      "company": "India Accelerator",
+      "role": "Entrepreneur in Residence",
+      "linkedinUrl": "https://linkedin.com/in/ravikumar",
+      "location": "Gurgaon",
+      "associatedStartups": [
+        { "id": "startup-001", "name": "GreenStack AI", "stage": "Due Diligence" },
+        { "id": "startup-003", "name": "PayBridge", "stage": "Under Review" },
+        { "id": "startup-006", "name": "AgriSense", "stage": "TO Review" },
+        { "id": "startup-008", "name": "CloudKitchen Pro", "stage": "Sourced" }
+      ],
+      "sectors": ["FinTech", "AI/ML"],
+      "addedDate": "2024-11-05",
+      "lastInteraction": "2026-02-21",
+      "tags": ["Active"],
+      "notes": [],
+      "activityTimeline": [
+        { "id": "a7", "description": "Reviewed GreenStack AI due diligence documents", "date": "2026-02-21", "type": "general" },
+        { "id": "a8", "description": "Assigned as EIR to FinTech thesis", "date": "2025-11-10", "type": "assignment" }
+      ]
+    },
+    {
+      "id": "contact-005",
+      "name": "Sunita Reddy",
+      "contactType": "Thesis Owner",
+      "email": "sunita.reddy@indiaaccelerator.com",
+      "phone": "+91-9845612378",
+      "profilePicture": null,
+      "company": "India Accelerator",
+      "role": "Thesis Owner — HealthTech",
+      "linkedinUrl": "https://linkedin.com/in/sunitareddy",
+      "location": "Hyderabad",
+      "associatedStartups": [
+        { "id": "startup-002", "name": "MedAssist Pro", "stage": "Investor Coordination" },
+        { "id": "startup-009", "name": "HealthBridge", "stage": "Mentor Alignment" }
+      ],
+      "sectors": ["HealthTech", "DeepTech"],
+      "addedDate": "2025-01-18",
+      "lastInteraction": "2026-02-18",
+      "tags": ["Active", "Board Member"],
+      "notes": [{ "id": "n4", "author": "Admin", "date": "2025-12-01", "text": "Leads HealthTech vertical. Strong hospital network." }],
+      "activityTimeline": [
+        { "id": "a9", "description": "Reviewed MedAssist Pro thesis alignment", "date": "2026-02-18", "type": "meeting" },
+        { "id": "a10", "description": "Added as Thesis Owner for HealthTech", "date": "2025-01-18", "type": "assignment" }
+      ]
+    },
+    {
+      "id": "contact-006",
+      "name": "Vikram Patel",
+      "contactType": "Corporate Partner",
+      "email": "vikram.patel@reliancedigital.in",
+      "phone": "+91-9922334455",
+      "profilePicture": null,
+      "company": "Reliance Digital",
+      "role": "VP of Innovation",
+      "linkedinUrl": "https://linkedin.com/in/vikrampatel",
+      "location": "Mumbai",
+      "associatedStartups": [],
+      "sectors": ["D2C", "Logistics", "SaaS"],
+      "addedDate": "2025-09-22",
+      "lastInteraction": "2026-01-30",
+      "tags": ["VIP", "Active"],
+      "notes": [{ "id": "n5", "author": "Ravi Kumar", "date": "2026-01-30", "text": "Exploring partnership for startup pilot programs." }],
+      "activityTimeline": [
+        { "id": "a11", "description": "Partnership meeting for pilot programs", "date": "2026-01-30", "type": "meeting" },
+        { "id": "a12", "description": "Signed MOU for startup collaboration", "date": "2025-11-15", "type": "general" }
+      ]
+    },
+    {
+      "id": "contact-007",
+      "name": "Ananya Desai",
+      "contactType": "Founder",
+      "email": "ananya@medassist.pro",
+      "phone": "+91-9765432180",
+      "profilePicture": null,
+      "company": "MedAssist Pro",
+      "role": "Co-Founder & CTO",
+      "linkedinUrl": "https://linkedin.com/in/ananyadesai",
+      "location": "Bangalore",
+      "associatedStartups": [{ "id": "startup-002", "name": "MedAssist Pro", "stage": "Investor Coordination" }],
+      "sectors": ["HealthTech", "AI/ML"],
+      "addedDate": "2025-06-14",
+      "lastInteraction": "2026-02-20",
+      "tags": ["Active"],
+      "notes": [],
+      "activityTimeline": [
+        { "id": "a13", "description": "Investor coordination meeting for Series A", "date": "2026-02-20", "type": "meeting" },
+        { "id": "a14", "description": "Completed mentor alignment phase", "date": "2026-01-15", "type": "general" }
+      ]
+    },
+    {
+      "id": "contact-008",
+      "name": "Karthik Iyer",
+      "contactType": "Mentor",
+      "email": "karthik.iyer@consulting.co",
+      "phone": "+91-9876541230",
+      "profilePicture": null,
+      "company": "Iyer & Associates",
+      "role": "Strategy Consultant",
+      "linkedinUrl": "https://linkedin.com/in/karthikiyer",
+      "location": "Chennai",
+      "associatedStartups": [
+        { "id": "startup-005", "name": "EduNova", "stage": "Onboarded" }
+      ],
+      "sectors": ["EdTech", "SaaS"],
+      "addedDate": "2025-07-08",
+      "lastInteraction": "2026-02-12",
+      "tags": ["Key Mentor"],
+      "notes": [{ "id": "n6", "author": "Sunita Reddy", "date": "2026-02-12", "text": "Excellent session on go-to-market strategy with EduNova." }],
+      "activityTimeline": [
+        { "id": "a15", "description": "Mentor call with EduNova on GTM strategy", "date": "2026-02-12", "type": "meeting" }
+      ]
+    },
+    {
+      "id": "contact-009",
+      "name": "Meera Joshi",
+      "contactType": "Investor",
+      "email": "meera@angelfund.in",
+      "phone": "+91-9811223344",
+      "profilePicture": null,
+      "company": "Angel Fund India",
+      "role": "Angel Investor",
+      "linkedinUrl": "https://linkedin.com/in/meerajoshi",
+      "location": "Pune",
+      "associatedStartups": [
+        { "id": "startup-001", "name": "GreenStack AI", "stage": "Due Diligence" }
+      ],
+      "sectors": ["CleanTech", "AgriTech"],
+      "addedDate": "2025-10-01",
+      "lastInteraction": "2026-02-08",
+      "tags": ["Hot Lead", "Follow Up"],
+      "notes": [{ "id": "n7", "author": "Ravi Kumar", "date": "2026-02-08", "text": "Very interested in CleanTech deals. Follow up next week." }],
+      "activityTimeline": [
+        { "id": "a16", "description": "Expressed interest in GreenStack AI deal", "date": "2026-02-08", "type": "investment" }
+      ]
+    },
+    {
+      "id": "contact-010",
+      "name": "Rohit Agarwal",
+      "contactType": "Founder",
+      "email": "rohit@paybridge.io",
+      "phone": "+91-9900112233",
+      "profilePicture": null,
+      "company": "PayBridge",
+      "role": "Founder & CEO",
+      "linkedinUrl": "https://linkedin.com/in/rohitagarwal",
+      "location": "Delhi",
+      "associatedStartups": [{ "id": "startup-003", "name": "PayBridge", "stage": "Under Review" }],
+      "sectors": ["FinTech"],
+      "addedDate": "2025-11-20",
+      "lastInteraction": "2026-02-15",
+      "tags": ["Active", "New"],
+      "notes": [],
+      "activityTimeline": [
+        { "id": "a17", "description": "Application under review by EIR team", "date": "2026-02-15", "type": "general" },
+        { "id": "a18", "description": "Submitted application to India Accelerator", "date": "2025-11-20", "type": "general" }
+      ]
+    },
+    {
+      "id": "contact-011",
+      "name": "Deepa Nair",
+      "contactType": "Corporate Partner",
+      "email": "deepa.nair@tatainnovations.com",
+      "phone": "+91-9833445566",
+      "profilePicture": null,
+      "company": "Tata Innovations",
+      "role": "Director of Startup Programs",
+      "linkedinUrl": "https://linkedin.com/in/deepanair",
+      "location": "Mumbai",
+      "associatedStartups": [],
+      "sectors": ["DeepTech", "AI/ML", "CleanTech"],
+      "addedDate": "2025-04-12",
+      "lastInteraction": "2026-01-25",
+      "tags": ["VIP", "Board Member"],
+      "notes": [{ "id": "n8", "author": "Admin", "date": "2026-01-25", "text": "Key corporate partner. Helps with industrial pilots and mentorship." }],
+      "activityTimeline": [
+        { "id": "a19", "description": "Quarterly partnership review meeting", "date": "2026-01-25", "type": "meeting" },
+        { "id": "a20", "description": "Facilitated pilot for GreenStack AI at Tata facility", "date": "2025-12-10", "type": "general" }
+      ]
+    },
+    {
+      "id": "contact-012",
+      "name": "Sanjay Gupta",
+      "contactType": "EIR",
+      "email": "sanjay.gupta@indiaaccelerator.com",
+      "phone": "+91-9877665544",
+      "profilePicture": null,
+      "company": "India Accelerator",
+      "role": "Entrepreneur in Residence",
+      "linkedinUrl": "https://linkedin.com/in/sanjaygupta",
+      "location": "Noida",
+      "associatedStartups": [
+        { "id": "startup-002", "name": "MedAssist Pro", "stage": "Investor Coordination" },
+        { "id": "startup-005", "name": "EduNova", "stage": "Onboarded" },
+        { "id": "startup-009", "name": "HealthBridge", "stage": "Mentor Alignment" }
+      ],
+      "sectors": ["HealthTech", "EdTech"],
+      "addedDate": "2024-09-15",
+      "lastInteraction": "2026-02-21",
+      "tags": ["Active"],
+      "notes": [],
+      "activityTimeline": [
+        { "id": "a21", "description": "Reviewed HealthBridge mentor alignment progress", "date": "2026-02-21", "type": "general" },
+        { "id": "a22", "description": "Assigned as EIR to HealthTech thesis", "date": "2024-09-15", "type": "assignment" }
+      ]
+    },
+    {
+      "id": "contact-013",
+      "name": "Aisha Khan",
+      "contactType": "Founder",
+      "email": "aisha@edunova.co",
+      "phone": "+91-9766554433",
+      "profilePicture": null,
+      "company": "EduNova",
+      "role": "Founder & CEO",
+      "linkedinUrl": "https://linkedin.com/in/aishakhan",
+      "location": "Hyderabad",
+      "associatedStartups": [{ "id": "startup-005", "name": "EduNova", "stage": "Onboarded" }],
+      "sectors": ["EdTech", "AI/ML"],
+      "addedDate": "2025-02-28",
+      "lastInteraction": "2026-02-16",
+      "tags": ["Active"],
+      "notes": [{ "id": "n9", "author": "Sanjay Gupta", "date": "2026-02-16", "text": "Onboarded successfully. Strong traction in Tier-2 cities." }],
+      "activityTimeline": [
+        { "id": "a23", "description": "Completed onboarding with India Accelerator", "date": "2026-02-16", "type": "general" },
+        { "id": "a24", "description": "Secured ₹80L seed funding", "date": "2026-01-20", "type": "investment" }
+      ]
+    },
+    {
+      "id": "contact-014",
+      "name": "Rajesh Venkataraman",
+      "contactType": "Mentor",
+      "email": "rajesh.v@vcpartners.in",
+      "phone": "+91-9844332211",
+      "profilePicture": null,
+      "company": "VC Partners India",
+      "role": "Venture Partner",
+      "linkedinUrl": "https://linkedin.com/in/rajeshv",
+      "location": "Bangalore",
+      "associatedStartups": [
+        { "id": "startup-006", "name": "AgriSense", "stage": "TO Review" },
+        { "id": "startup-001", "name": "GreenStack AI", "stage": "Due Diligence" }
+      ],
+      "sectors": ["AgriTech", "CleanTech", "DeepTech"],
+      "addedDate": "2025-06-01",
+      "lastInteraction": "2026-02-14",
+      "tags": ["Key Mentor", "Active"],
+      "notes": [{ "id": "n10", "author": "Ravi Kumar", "date": "2026-02-14", "text": "Deep domain expertise in AgriTech. Great network in rural markets." }],
+      "activityTimeline": [
+        { "id": "a25", "description": "Mentor session with AgriSense team", "date": "2026-02-14", "type": "meeting" },
+        { "id": "a26", "description": "Introduced GreenStack AI to potential corporate partners", "date": "2026-01-30", "type": "general" }
+      ]
+    },
+    {
+      "id": "contact-015",
+      "name": "Tanvi Bhatia",
+      "contactType": "Other",
+      "email": "tanvi.bhatia@legaleagle.in",
+      "phone": "+91-9855443322",
+      "profilePicture": null,
+      "company": "Legal Eagle Associates",
+      "role": "Corporate Lawyer",
+      "linkedinUrl": "https://linkedin.com/in/tanvibhatia",
+      "location": "Gurgaon",
+      "associatedStartups": [],
+      "sectors": [],
+      "addedDate": "2025-12-10",
+      "lastInteraction": "2026-02-05",
+      "tags": ["Active"],
+      "notes": [{ "id": "n11", "author": "Admin", "date": "2025-12-10", "text": "Handles legal compliance for startups in our portfolio." }],
+      "activityTimeline": [
+        { "id": "a27", "description": "Reviewed term sheet for MedAssist Pro investment", "date": "2026-02-05", "type": "general" },
+        { "id": "a28", "description": "Onboarded as legal advisor to India Accelerator", "date": "2025-12-10", "type": "general" }
+      ]
+    }
+  ],
+  "contactDetail": {
+    "id": "contact-001",
+    "name": "Priya Sharma",
+    "contactType": "Founder",
+    "email": "priya@greenstack.ai",
+    "phone": "+91-9876543210",
+    "profilePicture": null,
+    "company": "GreenStack AI",
+    "role": "Founder & CEO",
+    "linkedinUrl": "https://linkedin.com/in/priyasharma",
+    "location": "Bangalore",
+    "associatedStartups": [{ "id": "startup-001", "name": "GreenStack AI", "stage": "Due Diligence" }],
+    "sectors": ["AI/ML", "CleanTech"],
+    "addedDate": "2025-08-15",
+    "lastInteraction": "2026-02-19",
+    "tags": ["Active", "Hot Lead"],
+    "notes": [
+      { "id": "n1", "author": "Ravi Kumar", "date": "2026-02-19", "text": "Had a great pitch session. Strong technical background." },
+      { "id": "n-extra", "author": "Sunita Reddy", "date": "2026-01-10", "text": "Aligned well with CleanTech thesis. Recommend fast-tracking." }
+    ],
+    "activityTimeline": [
+      { "id": "a1", "description": "Completed due diligence review with EIR team", "date": "2026-02-19", "type": "meeting" },
+      { "id": "a2", "description": "Submitted pitch deck for GreenStack AI", "date": "2026-02-10", "type": "general" },
+      { "id": "a-extra1", "description": "Attended mentor call with Arjun Mehta", "date": "2026-01-28", "type": "meeting" },
+      { "id": "a-extra2", "description": "Application moved to Due Diligence stage", "date": "2026-01-15", "type": "assignment" },
+      { "id": "a-extra3", "description": "Initial screening completed", "date": "2025-12-20", "type": "general" }
+    ]
+  }
+}

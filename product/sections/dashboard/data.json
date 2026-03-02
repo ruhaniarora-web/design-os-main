@@ -1,0 +1,379 @@
+{
+  "_meta": {
+    "models": {
+      "ScoutDashboardData": "Dashboard data for Scout role: wallet balance, submissions, earnings.",
+      "EirDashboardData": "Dashboard data for EIR role: thesis activity, stage distribution, pending memos.",
+      "ThesisOwnerDashboardData": "Dashboard data for Thesis Owner: vertical health, conversion, EIR roster.",
+      "ProgramManagerDashboardData": "Dashboard data for Program Manager: program fill rates, applications.",
+      "InvestmentAnalystDashboardData": "Dashboard data for Investment Analyst: assignment queue, turnaround.",
+      "AdminDashboardData": "Dashboard data for Admin: platform-wide metrics, role breakdown, activity.",
+      "MainDashboardData": "Operational control center: pipeline health, bottlenecks, workload, system momentum."
+    },
+    "relationships": [
+      "Each dashboard variant corresponds to a UserRole and shows role-scoped data",
+      "Activity items reference startups and users from other sections"
+    ]
+  },
+  "scout": {
+    "walletBalance": 1250,
+    "creditsAllocated": 500,
+    "totalSubmissions": 8,
+    "fundedCount": 2,
+    "totalEarnings": 320000,
+    "pendingEarnings": 150000,
+    "recentSubmissions": [
+      {
+        "id": "sub-001",
+        "startupName": "PayBridge",
+        "sector": "FinTech",
+        "status": "Active",
+        "date": "2025-12-10",
+        "creditsAllocated": 120
+      },
+      {
+        "id": "sub-002",
+        "startupName": "GreenStack AI",
+        "sector": "CleanTech",
+        "status": "Under Review",
+        "date": "2025-12-05",
+        "creditsAllocated": 80
+      },
+      {
+        "id": "sub-003",
+        "startupName": "MediTrack Health",
+        "sector": "HealthTech",
+        "status": "Funded",
+        "date": "2025-11-18",
+        "creditsAllocated": 200
+      },
+      {
+        "id": "sub-004",
+        "startupName": "EduVerse",
+        "sector": "EdTech",
+        "status": "Rejected",
+        "date": "2025-11-02",
+        "creditsAllocated": 50
+      },
+      {
+        "id": "sub-005",
+        "startupName": "CloudKitchen Pro",
+        "sector": "FoodTech",
+        "status": "Active",
+        "date": "2025-10-28",
+        "creditsAllocated": 50
+      }
+    ]
+  },
+  "eir": {
+    "assignedThesis": "FinTech & Payments",
+    "activeStartups": 12,
+    "underReview": 4,
+    "pendingMemos": 3,
+    "avgDaysInStage": 14,
+    "stageDistribution": [
+      { "stage": "Sourced", "count": 3, "color": "#a8a29e" },
+      { "stage": "Under Review", "count": 4, "color": "#fbbf24" },
+      { "stage": "Due Diligence", "count": 2, "color": "#60a5fa" },
+      { "stage": "TO Review", "count": 1, "color": "#a78bfa" },
+      { "stage": "Mentor Alignment", "count": 1, "color": "#34d399" },
+      { "stage": "Investor Coordination", "count": 1, "color": "#f472b6" },
+      { "stage": "Onboarded", "count": 0, "color": "#22c55e" }
+    ],
+    "recentActivity": [
+      {
+        "id": "act-001",
+        "action": "moved to Due Diligence",
+        "subject": "PayBridge",
+        "actor": "Rahul Mehta",
+        "actorRole": "EIR",
+        "timestamp": "12 min ago"
+      },
+      {
+        "id": "act-002",
+        "action": "evaluation memo added",
+        "subject": "FinLedger",
+        "actor": "Rahul Mehta",
+        "actorRole": "EIR",
+        "timestamp": "2 hours ago"
+      },
+      {
+        "id": "act-003",
+        "action": "new submission received",
+        "subject": "QuickSettle",
+        "actor": "Ananya Iyer",
+        "actorRole": "Scout",
+        "timestamp": "5 hours ago"
+      }
+    ]
+  },
+  "thesisOwner": {
+    "thesisName": "FinTech & Payments",
+    "totalStartups": 42,
+    "conversionRate": 14.3,
+    "eirCount": 3,
+    "stagnationAlerts": 4,
+    "avgDaysToFunded": 28,
+    "monthlyIntake": [
+      { "month": "Jul", "count": 5 },
+      { "month": "Aug", "count": 8 },
+      { "month": "Sep", "count": 6 },
+      { "month": "Oct", "count": 10 },
+      { "month": "Nov", "count": 7 },
+      { "month": "Dec", "count": 6 }
+    ],
+    "topStartups": [
+      {
+        "id": "st-001",
+        "name": "PayBridge",
+        "stage": "Due Diligence",
+        "founderSignalScore": 92,
+        "daysInStage": 5,
+        "stagnationAlert": false
+      },
+      {
+        "id": "st-002",
+        "name": "FinLedger",
+        "stage": "Mentor Alignment",
+        "founderSignalScore": 88,
+        "daysInStage": 12,
+        "stagnationAlert": false
+      },
+      {
+        "id": "st-003",
+        "name": "QuickSettle",
+        "stage": "Under Review",
+        "founderSignalScore": 78,
+        "daysInStage": 22,
+        "stagnationAlert": true
+      },
+      {
+        "id": "st-004",
+        "name": "CreditFlow",
+        "stage": "Sourced",
+        "founderSignalScore": 71,
+        "daysInStage": 18,
+        "stagnationAlert": true
+      },
+      {
+        "id": "st-005",
+        "name": "NeoBank India",
+        "stage": "Investor Coordination",
+        "founderSignalScore": 95,
+        "daysInStage": 3,
+        "stagnationAlert": false
+      }
+    ]
+  },
+  "programManager": {
+    "activePrograms": 3,
+    "totalApplications": 64,
+    "fillRate": 72,
+    "pendingReview": 9,
+    "programSummaries": [
+      {
+        "id": "prog-001",
+        "name": "FinTech Cohort 2026",
+        "sector": "FinTech & Payments",
+        "status": "Open",
+        "capacity": 20,
+        "filled": 14,
+        "intakeCloseDate": "2026-03-15"
+      },
+      {
+        "id": "prog-002",
+        "name": "HealthTech Accelerator",
+        "sector": "HealthTech",
+        "status": "Open",
+        "capacity": 15,
+        "filled": 12,
+        "intakeCloseDate": "2026-02-28"
+      },
+      {
+        "id": "prog-003",
+        "name": "CleanTech Batch 4",
+        "sector": "CleanTech / Sustainability",
+        "status": "Upcoming",
+        "capacity": 12,
+        "filled": 0,
+        "intakeCloseDate": "2026-06-01"
+      }
+    ]
+  },
+  "investmentAnalyst": {
+    "assignedStartups": 6,
+    "pendingAnalysis": 4,
+    "completedThisWeek": 3,
+    "avgTurnaroundDays": 3.2,
+    "assignments": [
+      {
+        "id": "asgn-001",
+        "startupName": "PayBridge",
+        "sector": "FinTech",
+        "analysisType": "Financial",
+        "deadline": "2026-02-20",
+        "status": "In Progress"
+      },
+      {
+        "id": "asgn-002",
+        "startupName": "GreenStack AI",
+        "sector": "CleanTech",
+        "analysisType": "Market",
+        "deadline": "2026-02-19",
+        "status": "Pending"
+      },
+      {
+        "id": "asgn-003",
+        "startupName": "MediTrack Health",
+        "sector": "HealthTech",
+        "analysisType": "Full",
+        "deadline": "2026-02-18",
+        "status": "Overdue"
+      },
+      {
+        "id": "asgn-004",
+        "startupName": "CloudKitchen Pro",
+        "sector": "FoodTech",
+        "analysisType": "Technical",
+        "deadline": "2026-02-22",
+        "status": "Pending"
+      },
+      {
+        "id": "asgn-005",
+        "startupName": "FinLedger",
+        "sector": "FinTech",
+        "analysisType": "Financial",
+        "deadline": "2026-02-15",
+        "status": "Completed"
+      },
+      {
+        "id": "asgn-006",
+        "startupName": "EduVerse",
+        "sector": "EdTech",
+        "analysisType": "Market",
+        "deadline": "2026-02-14",
+        "status": "Completed"
+      }
+    ]
+  },
+  "admin": {
+    "totalStartups": 127,
+    "activeUsers": 34,
+    "totalFunded": 18,
+    "platformHealthScore": 94,
+    "roleBreakdown": [
+      { "role": "Scout", "count": 15 },
+      { "role": "EIR", "count": 6 },
+      { "role": "Thesis Owner", "count": 4 },
+      { "role": "Program Manager", "count": 3 },
+      { "role": "Investment Analyst", "count": 4 },
+      { "role": "Admin", "count": 2 }
+    ],
+    "stageDistribution": [
+      { "stage": "Sourced", "count": 28, "color": "#a8a29e" },
+      { "stage": "Under Review", "count": 35, "color": "#fbbf24" },
+      { "stage": "Due Diligence", "count": 22, "color": "#60a5fa" },
+      { "stage": "TO Review", "count": 14, "color": "#a78bfa" },
+      { "stage": "Mentor Alignment", "count": 10, "color": "#34d399" },
+      { "stage": "Investor Coordination", "count": 8, "color": "#f472b6" },
+      { "stage": "Onboarded", "count": 10, "color": "#22c55e" }
+    ],
+    "recentActivity": [
+      {
+        "id": "act-a01",
+        "action": "moved to Due Diligence",
+        "subject": "GreenStack AI",
+        "actor": "Rahul Mehta",
+        "actorRole": "EIR",
+        "timestamp": "12 min ago"
+      },
+      {
+        "id": "act-a02",
+        "action": "submitted via Scout Programme",
+        "subject": "PayBridge",
+        "actor": "Ananya Iyer",
+        "actorRole": "Scout",
+        "timestamp": "1 hour ago"
+      },
+      {
+        "id": "act-a03",
+        "action": "evaluation memo added",
+        "subject": "CloudKitchen Pro",
+        "actor": "Vikram Desai",
+        "actorRole": "EIR",
+        "timestamp": "2 hours ago"
+      },
+      {
+        "id": "act-a04",
+        "action": "approved for Mentor Alignment",
+        "subject": "FinLedger",
+        "actor": "Priya Sharma",
+        "actorRole": "Thesis Owner",
+        "timestamp": "3 hours ago"
+      },
+      {
+        "id": "act-a05",
+        "action": "intake closed",
+        "subject": "HealthTech Accelerator",
+        "actor": "Kavita Reddy",
+        "actorRole": "Program Manager",
+        "timestamp": "4 hours ago"
+      }
+    ]
+  },
+  "mainDashboard": {
+    "totalStartups": 127,
+    "activePipeline": 89,
+    "totalFunded": 18,
+    "totalRejected": 20,
+    "averageAging": 11.4,
+    "stageDistribution": [
+      { "stage": "Application Received", "count": 28, "percentage": 22.0, "avgDays": 4.2 },
+      { "stage": "Initial Screening", "count": 24, "percentage": 18.9, "avgDays": 6.8 },
+      { "stage": "Mentor Call", "count": 15, "percentage": 11.8, "avgDays": 9.3 },
+      { "stage": "Due Diligence", "count": 14, "percentage": 11.0, "avgDays": 16.1 },
+      { "stage": "Fund Deployment", "count": 8, "percentage": 6.3, "avgDays": 12.7 },
+      { "stage": "Rejected", "count": 20, "percentage": 15.7, "avgDays": 0 },
+      { "stage": "On Hold", "count": 18, "percentage": 14.2, "avgDays": 22.5 }
+    ],
+    "stalledSummary": {
+      "over7Days": 34,
+      "over14Days": 19,
+      "over30Days": 7,
+      "topStalled": [
+        { "id": "st-041", "name": "AgriFlow Systems", "stage": "Due Diligence", "daysStuck": 38, "thesis": "AgriTech & Rural", "assignedEir": "Vikram Desai" },
+        { "id": "st-023", "name": "UrbanLogix", "stage": "On Hold", "daysStuck": 33, "thesis": "Logistics & Supply Chain", "assignedEir": "Neha Kapoor" },
+        { "id": "st-057", "name": "CreditFlow", "stage": "Initial Screening", "daysStuck": 29, "thesis": "FinTech & Payments", "assignedEir": "Rahul Mehta" },
+        { "id": "st-019", "name": "EduVerse", "stage": "Mentor Call", "daysStuck": 25, "thesis": "EdTech", "assignedEir": "Sanya Bhatia" },
+        { "id": "st-068", "name": "MediTrack Health", "stage": "Due Diligence", "daysStuck": 22, "thesis": "HealthTech", "assignedEir": "Arjun Nair" }
+      ]
+    },
+    "thesisHealth": [
+      { "id": "th-001", "name": "FinTech & Payments", "totalStartups": 42, "fundedCount": 6, "stalledCount": 8, "avgAging": 12.3, "activePipeline": 28 },
+      { "id": "th-002", "name": "HealthTech", "totalStartups": 24, "fundedCount": 4, "stalledCount": 3, "avgAging": 9.7, "activePipeline": 17 },
+      { "id": "th-003", "name": "CleanTech / Sustainability", "totalStartups": 18, "fundedCount": 3, "stalledCount": 2, "avgAging": 8.1, "activePipeline": 13 },
+      { "id": "th-004", "name": "EdTech", "totalStartups": 15, "fundedCount": 2, "stalledCount": 5, "avgAging": 15.6, "activePipeline": 8 },
+      { "id": "th-005", "name": "Logistics & Supply Chain", "totalStartups": 12, "fundedCount": 1, "stalledCount": 4, "avgAging": 14.2, "activePipeline": 7 },
+      { "id": "th-006", "name": "AgriTech & Rural", "totalStartups": 16, "fundedCount": 2, "stalledCount": 6, "avgAging": 18.4, "activePipeline": 8 }
+    ],
+    "eirWorkload": [
+      { "id": "eir-001", "name": "Rahul Mehta", "assignedStartups": 14, "avgAging": 13.2, "stalledStartups": 4, "fundedCount": 3 },
+      { "id": "eir-002", "name": "Vikram Desai", "assignedStartups": 12, "avgAging": 15.8, "stalledStartups": 5, "fundedCount": 2 },
+      { "id": "eir-003", "name": "Neha Kapoor", "assignedStartups": 11, "avgAging": 9.4, "stalledStartups": 2, "fundedCount": 4 },
+      { "id": "eir-004", "name": "Sanya Bhatia", "assignedStartups": 9, "avgAging": 11.1, "stalledStartups": 3, "fundedCount": 2 },
+      { "id": "eir-005", "name": "Arjun Nair", "assignedStartups": 10, "avgAging": 14.6, "stalledStartups": 4, "fundedCount": 3 },
+      { "id": "eir-006", "name": "Priya Joshi", "assignedStartups": 7, "avgAging": 7.2, "stalledStartups": 1, "fundedCount": 2 }
+    ],
+    "recentActivity": [
+      { "id": "ma-001", "timestamp": "12 min ago", "startupName": "GreenStack AI", "action": "Moved to Due Diligence", "triggeredBy": "Rahul Mehta" },
+      { "id": "ma-002", "timestamp": "34 min ago", "startupName": "PayBridge", "action": "Funding confirmed", "triggeredBy": "Priya Sharma" },
+      { "id": "ma-003", "timestamp": "1 hour ago", "startupName": "QuickSettle", "action": "Scout submission received", "triggeredBy": "Ananya Iyer" },
+      { "id": "ma-004", "timestamp": "2 hours ago", "startupName": "CloudKitchen Pro", "action": "Rejected — insufficient traction", "triggeredBy": "Vikram Desai" },
+      { "id": "ma-005", "timestamp": "2 hours ago", "startupName": "FinLedger", "action": "Moved to Mentor Call", "triggeredBy": "Neha Kapoor" },
+      { "id": "ma-006", "timestamp": "3 hours ago", "startupName": "NeoBank India", "action": "Moved to Fund Deployment", "triggeredBy": "Priya Sharma" },
+      { "id": "ma-007", "timestamp": "4 hours ago", "startupName": "EduVerse", "action": "Placed on hold", "triggeredBy": "Sanya Bhatia" },
+      { "id": "ma-008", "timestamp": "5 hours ago", "startupName": "AgriFlow Systems", "action": "EIR memo submitted", "triggeredBy": "Vikram Desai" },
+      { "id": "ma-009", "timestamp": "6 hours ago", "startupName": "UrbanLogix", "action": "New startup added", "triggeredBy": "System" },
+      { "id": "ma-010", "timestamp": "7 hours ago", "startupName": "MediTrack Health", "action": "Moved to Initial Screening", "triggeredBy": "Arjun Nair" }
+    ]
+  }
+}
